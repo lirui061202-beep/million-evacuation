@@ -1,0 +1,106 @@
+/* ==========================================================================
+   《百万撤离》20 档结局 · 美式电视直播版 UI (Strict Scoped under #ending-tv-root)
+   严格移植自 C:\代号钱\第二幕样板_美式电视版\ending.html + tv.css
+   图片按屏幕宽度完整显示 (width:100%; height:auto)，绝不裁切左右人物
+   ========================================================================== */
+
+#ending-tv-root {
+  --navy: #0b1f4d;
+  --deep: #06122f;
+  --blue: #1c4db5;
+  --red: #d3142b;
+  --white: #ffffff;
+  --silver: #cbd6e6;
+  --yellow: #ffcc33;
+  --num: 'Bahnschrift', 'DIN Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
+  --font: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif;
+  --slant: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+  --right: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  --left: polygon(14px 0, 100% 0, 100% 100%, 0 100%);
+
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  overflow: hidden;
+  background: #030a1c;
+  font-family: var(--font);
+  color: var(--white);
+  font-weight: 700;
+}
+
+#ending-tv-root.hidden { display: none !important; }
+#ending-tv-root * { box-sizing: border-box; }
+#ending-tv-root button {
+  font: inherit; color: inherit; padding: 0; border: 0; border-radius: 0;
+  background: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+#ending-tv-root button:focus-visible { outline: 3px solid var(--yellow); outline-offset: -5px; }
+#ending-tv-root .hidden { display: none !important; }
+#ending-tv-root svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linejoin: round; flex: none; }
+
+#ending-tv-stage {
+  position: absolute; left: 50%; top: 0; width: 390px; height: 694px;
+  overflow: hidden; background: var(--navy); transform-origin: 0 0;
+}
+
+#ending-tv-root .ending { position: absolute; inset: 0; background: var(--navy); }
+#ending-tv-root .art { position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block; }
+#ending-tv-root .no {
+  position: absolute; left: 0; top: 12px; padding: 0 28px 0 14px;
+  background: var(--red); clip-path: var(--right);
+  font-size: 17px; line-height: 36px; font-style: italic; font-weight: 900;
+}
+#ending-tv-root .ending.ok .no { background: var(--blue); }
+#ending-tv-root .stamp {
+  position: absolute; right: 0; top: 12px; padding: 0 12px 0 26px;
+  background: var(--yellow); clip-path: var(--left); color: var(--deep);
+  font-size: 15px; line-height: 36px; font-style: italic; font-weight: 900;
+}
+
+#ending-tv-root .foot { position: absolute; left: 0; right: 0; bottom: 0; }
+#ending-tv-root .third { pointer-events: none; }
+#ending-tv-root .third em {
+  display: inline-block; vertical-align: bottom; padding: 0 26px 0 14px;
+  background: var(--red); clip-path: var(--right); font-size: 14px; line-height: 24px; font-style: normal;
+}
+#ending-tv-root .ending.ok .third em { background: var(--blue); }
+#ending-tv-root .third p {
+  display: flex; align-items: center; width: 384px; min-height: 56px; margin: 0;
+  padding: 4px 28px 4px 14px; background: var(--white); border-bottom: 4px solid var(--blue);
+  clip-path: var(--right); color: var(--navy); font-size: 19px; line-height: 24px;
+  font-style: italic; font-weight: 900; white-space: normal; text-wrap: balance;
+}
+#ending-tv-root .third p span { white-space: pre-line; }
+
+#ending-tv-root .money {
+  display: grid; grid-template-columns: 1fr 1fr;
+  background: var(--white); color: var(--navy); border-bottom: 4px solid var(--yellow);
+}
+#ending-tv-root .money div { padding: 5px 4px 2px; text-align: center; }
+#ending-tv-root .money div + div { background: var(--red); color: #fff; }
+#ending-tv-root .ending.ok .money div + div { background: #14753d; }
+#ending-tv-root .money span { display: block; font-size: 14px; line-height: 18px; }
+#ending-tv-root .money b { font: italic 700 35px/40px var(--num); font-variant-numeric: tabular-nums; }
+
+#ending-tv-root .tiers { display: flex; gap: 2px; padding: 8px 10px; background: var(--navy); }
+#ending-tv-root .tiers i { flex: 1; height: 10px; background: #3a5390; transform: skewX(-20deg); }
+#ending-tv-root .tiers i.past { background: var(--silver); }
+#ending-tv-root .tiers i.now { background: var(--yellow); }
+#ending-tv-root .tiers i.line { margin-left: 6px; }
+
+#ending-tv-root .acts { display: grid; grid-template-columns: 1fr 1.5fr; gap: 2px; padding: 2px 8px 14px; background: var(--navy); }
+#ending-tv-root .btn {
+  clip-path: var(--slant); min-height: 56px; display: flex; align-items: center; justify-content: center;
+  font-size: 21px; font-style: italic; font-weight: 900; transition: filter 0.1s, transform 0.1s;
+}
+#ending-tv-root .btn.green { background: var(--white); color: var(--navy); }
+#ending-tv-root .btn.yellow { background: var(--yellow); color: var(--deep); }
+#ending-tv-root .btn:active { filter: brightness(0.85); transform: scale(0.97); }
+
+/* 毒舌锐评弹层 */
+#ending-tv-root .sheet { position: absolute; z-index: 20; inset: 0; display: flex; align-items: flex-end; background: rgba(3, 10, 28, 0.72); }
+#ending-tv-root .sheet-card { width: 100%; padding: 0 12px 18px; background: var(--navy); border-top: 4px solid var(--white); }
+#ending-tv-root .sheet header { margin: 0 -12px 12px; padding: 0 6px 0 14px; display: flex; align-items: center; justify-content: space-between; background: var(--red); }
+#ending-tv-root .sheet h2 { margin: 0; font-size: 22px; font-style: italic; font-weight: 900; }
+#ending-tv-root .icon-btn { width: 44px; height: 44px; display: grid; place-items: center; flex: none; }
+#ending-tv-root .sheet p { margin: 0 0 12px; font-size: 16px; line-height: 1.6; }

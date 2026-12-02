@@ -1,0 +1,1599 @@
+/* =========================================================================
+   《百万撤离》 DRAFT A — PERSONA 5 × ZENLESS ZONE ZERO NEO-POP UI OVERHAUL
+   Bold Kinetic Skew · Stark Ivory / Jet-Black / Electric Acid-Yellow / Hot Crimson
+   ========================================================================= */
+
+:root {
+  --np-ink: #0a0b10;
+  --np-surface: #12141e;
+  --np-surface-2: #1a1d2b;
+  --np-ivory: #f8f9fc;
+  --np-yellow: #ffe600;
+  --np-crimson: #ff1744;
+  --np-cyan: #00e5ff;
+  --np-emerald: #00e676;
+  --np-shadow-red: 4px 4px 0 #ff1744;
+  --np-shadow-yel: 4px 4px 0 #ffe600;
+  --np-shadow-ink: 4px 4px 0 #0a0b10;
+}
+
+/* --- STAGE SHELL & HALFTONE NEO-POP BACKDROP --- */
+#outer-ambient {
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 23, 68, 0.34), transparent 45%),
+    radial-gradient(circle at 80% 85%, rgba(255, 230, 0, 0.2), transparent 48%),
+    #07080d !important;
+  filter: none !important;
+}
+
+#portrait-shell {
+  border-radius: 10px !important;
+  border: 2.5px solid var(--np-ink) !important;
+  box-shadow:
+    0 0 0 2px var(--np-yellow),
+    0 24px 80px rgba(0, 0, 0, 0.94),
+    0 0 42px rgba(255, 23, 68, 0.32) !important;
+  background: var(--np-ink) !important;
+}
+
+#stage-backdrop {
+  background:
+    linear-gradient(180deg, rgba(10, 11, 16, 0.12) 0%, rgba(10, 11, 16, 0.42) 52%, rgba(10, 11, 16, 0.25) 100%),
+    url('./assets/stage_bg_neopop.png') center top / cover no-repeat !important;
+}
+
+body.act-2 #stage-backdrop {
+  background:
+    linear-gradient(180deg, rgba(10, 11, 16, 0.62) 0%, rgba(10, 11, 16, 0.78) 60%, rgba(255, 23, 68, 0.16) 100%),
+    url('./assets/port_bg.png') center center / cover no-repeat !important;
+}
+
+/* --- 1. KINETIC BROADCAST TOP HUD (DRAFT A HEADER) --- */
+.v-hud {
+  position: relative;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 23, 68, 0.12) 0px 6px,
+      transparent 6px 12px
+    ),
+    rgba(10, 11, 16, 0.94) !important;
+  border: 2px solid var(--np-ink) !important;
+  border-bottom: 3px solid var(--np-yellow) !important;
+  border-radius: 4px !important;
+  box-shadow: 0 5px 0 rgba(255, 23, 68, 0.85) !important;
+  padding: 5px 8px 6px !important;
+  gap: 5px !important;
+}
+
+.v-logo {
+  height: 28px !important;
+  transform: skewX(-6deg);
+  filter: drop-shadow(2px 2px 0 #ff1744) !important;
+}
+
+.act-pill {
+  border-radius: 2px !important;
+  transform: skewX(-10deg);
+  background: var(--np-crimson) !important;
+  border: 1.5px solid var(--np-ink) !important;
+  color: var(--np-ivory) !important;
+  box-shadow: 2px 2px 0 var(--np-yellow) !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.4px;
+  padding: 2px 7px !important;
+}
+
+body.act-2 .act-pill {
+  background: var(--np-yellow) !important;
+  color: var(--np-ink) !important;
+  box-shadow: 2px 2px 0 var(--np-crimson) !important;
+}
+
+/* Stark Street-Tech Top Mini Buttons (Zero Gold Bevels!) */
+.v-mini-btn,
+.v-icon-btn {
+  border-image: none !important;
+  border: 2px solid var(--np-ink) !important;
+  border-radius: 2px !important;
+  background: var(--np-ivory) !important;
+  color: var(--np-ink) !important;
+  transform: skewX(-10deg);
+  box-shadow: 2px 2px 0 var(--np-crimson) !important;
+  filter: none !important;
+  padding: 2px 7px !important;
+  font-size: 10.5px !important;
+  font-weight: 900 !important;
+  text-shadow: none !important;
+}
+
+.v-icon-btn {
+  width: 26px !important;
+  height: 24px !important;
+  padding: 0 !important;
+  background: var(--np-surface-2) !important;
+  color: var(--np-yellow) !important;
+  border-color: var(--np-yellow) !important;
+}
+
+.v-mini-btn.danger {
+  background: var(--np-crimson) !important;
+  color: var(--np-ivory) !important;
+  box-shadow: 2px 2px 0 var(--np-yellow) !important;
+}
+
+.v-mini-btn:active,
+.v-icon-btn:active {
+  transform: skewX(-10deg) translate(1px, 1px) !important;
+  box-shadow: 1px 1px 0 var(--np-crimson) !important;
+}
+
+/* Million Progress Telemetry Bar */
+.million-meta {
+  font-size: 11px !important;
+  font-weight: 800;
+  color: var(--np-ivory) !important;
+}
+
+.million-meta strong {
+  color: var(--np-yellow) !important;
+  font-size: 13px;
+  font-weight: 900;
+  text-shadow: 1px 1px 0 #ff1744;
+}
+
+.tier-preview-chip {
+  border-radius: 2px !important;
+  transform: skewX(-10deg);
+  background: var(--np-ink) !important;
+  border: 1.5px solid var(--np-yellow) !important;
+  color: var(--np-yellow) !important;
+  padding: 1px 7px !important;
+}
+
+.million-track {
+  height: 12px !important;
+  border-radius: 2px !important;
+  transform: skewX(-10deg);
+  background: #181a24 !important;
+  border: 1.5px solid var(--np-ivory) !important;
+}
+
+.million-fill {
+  background: repeating-linear-gradient(
+    -45deg,
+    #ffe600 0px 8px,
+    #ffb800 8px 16px
+  ) !important;
+  box-shadow: 0 0 12px rgba(255, 230, 0, 0.7) !important;
+}
+
+.million-goal-mark {
+  font-weight: 900 !important;
+  color: var(--np-ivory) !important;
+  text-shadow: 1px 1px 0 #000 !important;
+}
+
+/* --- 2. ALL BUTTONS: PERSONA 5 × ZZZ STREET-TECH CHAMFERED PLATES --- */
+.gold-btn,
+.crimson-btn,
+.emerald-btn,
+.emerald-outline-btn,
+.ghost-btn,
+.evac-now-btn {
+  border-image: none !important;
+  border-radius: 3px !important;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  filter: none !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.7px;
+  transition: transform 0.1s ease, filter 0.14s ease !important;
+}
+
+.gold-btn {
+  background: linear-gradient(135deg, #fff04d 0%, #ffe600 65%, #f5c400 100%) !important;
+  border: 2.5px solid var(--np-ink) !important;
+  color: var(--np-ink) !important;
+  text-shadow: none !important;
+  box-shadow: inset 0 -3px 0 rgba(255, 23, 68, 0.9), 0 4px 12px rgba(255, 230, 0, 0.35) !important;
+  padding: 9px 16px !important;
+}
+
+.gold-btn.lg,
+.gold-btn.xl {
+  padding: 11px 18px !important;
+  font-size: 15px !important;
+}
+
+.gold-btn.xs {
+  padding: 3px 8px !important;
+  font-size: 10px !important;
+  clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
+}
+
+.crimson-btn,
+.evac-now-btn {
+  background: linear-gradient(135deg, #ff2e55 0%, #ff1744 70%, #c8002b 100%) !important;
+  border: 2.5px solid var(--np-ink) !important;
+  color: var(--np-ivory) !important;
+  text-shadow: 1px 1px 0 #0a0b10 !important;
+  box-shadow: inset 0 -3px 0 var(--np-yellow), 0 4px 12px rgba(255, 23, 68, 0.42) !important;
+  padding: 9px 14px !important;
+}
+
+.evac-now-btn {
+  padding: 6px 10px !important;
+  font-size: 11px !important;
+}
+
+.emerald-btn,
+.emerald-outline-btn {
+  background: linear-gradient(135deg, #2aff96 0%, #00e676 70%, #00b85c 100%) !important;
+  border: 2.5px solid var(--np-ink) !important;
+  color: var(--np-ink) !important;
+  text-shadow: none !important;
+  box-shadow: inset 0 -3px 0 #0a0b10, 0 4px 12px rgba(0, 230, 118, 0.36) !important;
+  padding: 9px 14px !important;
+}
+
+.ghost-btn {
+  background: var(--np-ivory) !important;
+  border: 2.5px solid var(--np-ink) !important;
+  color: var(--np-ink) !important;
+  text-shadow: none !important;
+  box-shadow: inset 0 -3px 0 #94a3b8 !important;
+  padding: 9px 14px !important;
+}
+
+.gold-btn:hover:not(:disabled),
+.crimson-btn:hover:not(:disabled),
+.emerald-btn:hover:not(:disabled),
+.emerald-outline-btn:hover:not(:disabled),
+.ghost-btn:hover:not(:disabled),
+.evac-now-btn:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.015) !important;
+  filter: brightness(1.06) !important;
+}
+
+.gold-btn:active:not(:disabled),
+.crimson-btn:active:not(:disabled),
+.emerald-btn:active:not(:disabled),
+.emerald-outline-btn:active:not(:disabled),
+.ghost-btn:active:not(:disabled),
+.evac-now-btn:active:not(:disabled) {
+  transform: translateY(2px) scale(0.98) !important;
+}
+
+/* Mode Selector Toggles */
+.mode-radio {
+  border-image: none !important;
+  border: 2px solid rgba(248, 249, 252, 0.25) !important;
+  border-radius: 3px !important;
+  background: var(--np-surface-2) !important;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  filter: none !important;
+  padding: 8px 10px !important;
+}
+
+.mode-radio.active {
+  background: var(--np-yellow) !important;
+  border: 2.5px solid var(--np-ink) !important;
+  box-shadow: inset 0 -3px 0 var(--np-crimson) !important;
+}
+
+.mode-radio.active strong { color: var(--np-ink) !important; text-shadow: none !important; }
+.mode-radio.active span { color: #900020 !important; font-weight: 900; }
+
+/* --- 3. ACT 1 STATUS STRIP, YELLOW COMIC BANNER & CHUNKY STREET GADGET DECK --- */
+.a1-status-strip {
+  border-image: none !important;
+  border: none !important;
+  background: rgba(10, 11, 16, 0.85) !important;
+  border-left: 4px solid var(--np-crimson) !important;
+  border-right: 4px solid var(--np-yellow) !important;
+  padding: 3px 8px !important;
+  border-radius: 2px !important;
+}
+
+.round-tag {
+  background: var(--np-crimson) !important;
+  color: var(--np-ivory) !important;
+  border-radius: 2px !important;
+  transform: skewX(-10deg);
+  padding: 1px 7px !important;
+  font-weight: 900 !important;
+}
+
+.ev-tag {
+  background: var(--np-ivory) !important;
+  color: var(--np-ink) !important;
+  border-radius: 2px !important;
+  transform: skewX(-10deg);
+  padding: 1px 7px !important;
+  font-weight: 900 !important;
+}
+
+.pressure-tag {
+  background: #1f1018 !important;
+  border: 1px solid var(--np-crimson) !important;
+  color: #ff8fa3 !important;
+  border-radius: 2px !important;
+  transform: skewX(-10deg);
+  padding: 1px 6px !important;
+}
+
+/* Iconic Draft A Electric Acid-Yellow Kinetic Prompt Banner! */
+.v-prompt-banner,
+.unbox-prompt {
+  border-image: none !important;
+  border: 2.5px solid var(--np-ink) !important;
+  background: var(--np-yellow) !important;
+  color: var(--np-ink) !important;
+  text-shadow: none !important;
+  transform: skewX(-5deg);
+  box-shadow: 4px 4px 0 var(--np-crimson) !important;
+  padding: 5px 12px !important;
+  font-size: 12.5px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.4px;
+  filter: none !important;
+  margin: 0 3px;
+}
+
+.v-prompt-banner .hl-gold {
+  color: #c8002b !important;
+  text-decoration: underline 2px var(--np-ink);
+}
+
+/* Draft A Chunky White/Red Street-Tech SCAN / RADAR / SWAP Deck! */
+.a1-gadget-bar {
+  gap: 7px !important;
+  margin-top: 2px;
+}
+
+.gadget-btn {
+  border-image: none !important;
+  background: var(--np-ivory) !important;
+  border: 2.5px solid var(--np-ink) !important;
+  border-bottom: 4px solid var(--np-crimson) !important;
+  clip-path: polygon(8px 0, calc(100% - 4px) 0, calc(100% - 8px) 100%, 4px 100%);
+  color: var(--np-ink) !important;
+  padding: 5px 6px !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  font-style: italic;
+  filter: drop-shadow(0 3px 0 rgba(10, 11, 16, 0.9)) !important;
+  gap: 4px !important;
+}
+
+.gadget-btn .g-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  background: var(--np-ink);
+  color: var(--np-yellow);
+  border-radius: 3px;
+  font-style: normal;
+  font-size: 11px;
+}
+
+.gadget-btn .g-cnt {
+  background: var(--np-crimson);
+  color: var(--np-ivory) !important;
+  padding: 0 5px;
+  border-radius: 2px;
+  font-size: 10px;
+  font-style: normal;
+}
+
+.gadget-btn.armed {
+  background: var(--np-yellow) !important;
+  border-bottom-color: var(--np-ink) !important;
+  color: var(--np-ink) !important;
+  filter: drop-shadow(0 0 12px rgba(255, 230, 0, 0.95)) !important;
+}
+
+.gadget-btn.armed .g-ico {
+  background: var(--np-crimson);
+  color: var(--np-ivory);
+}
+
+.gadget-btn:disabled {
+  background: #252836 !important;
+  border-color: #11131b !important;
+  border-bottom-color: #3a3f52 !important;
+  color: #6c738a !important;
+  opacity: 0.6 !important;
+}
+
+/* --- 4. SLANTED NEO-POP PRIZE BADGES (DRAFT A LEFT/RIGHT STRIPS) --- */
+.v-ladder {
+  border-image: none !important;
+  border: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  filter: none !important;
+  gap: 3px !important;
+}
+
+.v-ladder-head {
+  transform: skewX(-10deg);
+  border: 2px solid var(--np-ink) !important;
+  padding: 2px 4px !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  text-shadow: none !important;
+}
+
+.v-ladder-head.low {
+  background: var(--np-ink) !important;
+  color: var(--np-cyan) !important;
+  border-color: var(--np-cyan) !important;
+}
+
+.v-ladder-head.high {
+  background: var(--np-crimson) !important;
+  color: var(--np-yellow) !important;
+  box-shadow: 2px 2px 0 var(--np-yellow);
+}
+
+.prize-tile {
+  border-image: none !important;
+  border: 1.5px solid var(--np-ink) !important;
+  transform: skewX(-10deg);
+  border-radius: 2px !important;
+  padding: 0 3px !important;
+  font-weight: 900 !important;
+  font-style: italic;
+  text-shadow: none !important;
+}
+
+.prize-tile.low {
+  background: rgba(16, 19, 30, 0.94) !important;
+  border-left: 3.5px solid var(--np-cyan) !important;
+  color: var(--np-ivory) !important;
+}
+
+.prize-tile.high {
+  background: var(--np-ivory) !important;
+  border-left: 4px solid var(--np-yellow) !important;
+  color: var(--np-ink) !important;
+  box-shadow: 2px 2px 0 rgba(10, 11, 16, 0.85) !important;
+}
+
+.prize-tile.mega {
+  background: var(--np-crimson) !important;
+  border: 1.5px solid var(--np-yellow) !important;
+  border-left: 4px solid var(--np-yellow) !important;
+  color: var(--np-ivory) !important;
+  box-shadow: 2px 2px 0 var(--np-ink) !important;
+  filter: none !important;
+}
+
+.prize-tile.eliminated {
+  background: rgba(20, 22, 32, 0.65) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  color: #4b5563 !important;
+  text-decoration: line-through 2px var(--np-crimson);
+  opacity: 0.34 !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+
+/* --- 5. SLEEK STENCILED TITANIUM BRIEFCASES (DRAFT A CENTER ARENA) --- */
+.case-slot img.case-prop-img {
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.82));
+}
+
+.case-slot:hover:not(:disabled) {
+  transform: translateY(-4px) scale(1.12) !important;
+  filter: drop-shadow(0 0 12px rgba(255, 230, 0, 0.95)) !important;
+}
+
+/* Stenciled Bold Italic Number Directly on Briefcase Front (No Clunky Box!) */
+.case-plate {
+  top: 50% !important;
+  background: transparent !important;
+  border: none !important;
+  color: #0d0f17 !important;
+  font-size: 14px !important;
+  font-weight: 900 !important;
+  font-style: italic;
+  transform: translate(-50%, -50%) skewX(-10deg) !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+  letter-spacing: -0.5px;
+}
+
+.case-slot.is-personal {
+  opacity: 0.92 !important;
+}
+
+.case-slot.is-personal .case-plate {
+  background: var(--np-yellow) !important;
+  border: 1.5px solid var(--np-ink) !important;
+  color: var(--np-ink) !important;
+  padding: 0 4px !important;
+  font-size: 9.5px !important;
+  box-shadow: 2px 2px 0 var(--np-crimson);
+}
+
+.case-slot.opened .case-plate {
+  background: var(--np-ink) !important;
+  border: 1.5px solid var(--np-ivory) !important;
+  color: var(--np-ivory) !important;
+  font-size: 8.5px !important;
+  padding: 0 4px !important;
+}
+
+.case-slot.opened.was-high .case-plate {
+  border-color: var(--np-crimson) !important;
+  color: #ff6b81 !important;
+}
+
+.case-slot.opened.was-low .case-plate {
+  border-color: var(--np-cyan) !important;
+  color: var(--np-cyan) !important;
+}
+
+/* --- 6. OVERSIZED EXPRESSIVE CHARACTER DOCK (YUANYING & REINA POPPING BOLDLY!) --- */
+.a1-dock {
+  height: 124px !important;
+  grid-template-columns: 1.42fr 0.78fr !important;
+  gap: 8px !important;
+  margin-top: 4px;
+}
+
+.v-host-box,
+.port-host-footer {
+  border-image: none !important;
+  background:
+    radial-gradient(circle at 12% 85%, rgba(255, 23, 68, 0.34), transparent 55%),
+    rgba(12, 14, 22, 0.96) !important;
+  border: 2.5px solid var(--np-ink) !important;
+  border-top: 3px solid var(--np-crimson) !important;
+  border-radius: 4px !important;
+  box-shadow: 4px 4px 0 var(--np-yellow) !important;
+  padding: 6px 8px 6px 82px !important;
+  filter: none !important;
+  overflow: visible !important;
+}
+
+.v-char-img.left {
+  height: 136px !important;
+  left: -8px !important;
+  bottom: -4px !important;
+  filter: drop-shadow(3px 0 0 rgba(255, 23, 68, 0.85)) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.85)) !important;
+}
+
+.port-host-footer {
+  height: 82px !important;
+  padding: 6px 10px 6px 76px !important;
+}
+
+.port-host-img {
+  height: 102px !important;
+  left: -4px !important;
+  bottom: -2px !important;
+  filter: drop-shadow(2px 0 0 rgba(255, 23, 68, 0.85)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.85)) !important;
+}
+
+.speaker-tag {
+  border-radius: 2px !important;
+  transform: skewX(-10deg);
+  font-weight: 900 !important;
+  border: 1.5px solid var(--np-ink);
+}
+
+.speaker-tag.yuanying { background: var(--np-crimson) !important; color: var(--np-ivory) !important; }
+.speaker-tag.yifei { background: var(--np-emerald) !important; color: var(--np-ink) !important; }
+.speaker-tag.reina { background: var(--np-yellow) !important; color: var(--np-ink) !important; }
+
+.v-reina-podium {
+  border-image: none !important;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255, 230, 0, 0.25), rgba(12, 14, 22, 0.96) 72%) !important;
+  border: 2.5px solid var(--np-ink) !important;
+  border-top: 3px solid var(--np-yellow) !important;
+  border-radius: 4px !important;
+  box-shadow: 4px 4px 0 var(--np-crimson) !important;
+  filter: none !important;
+  padding: 4px !important;
+}
+
+.v-char-img.right {
+  height: 122px !important;
+  top: -22px !important;
+  filter: drop-shadow(0 0 0 rgba(0, 0, 0, 0)) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.85)) !important;
+}
+
+.v-podium-badge {
+  border-image: none !important;
+  background: var(--np-yellow) !important;
+  border: 2px solid var(--np-ink) !important;
+  color: var(--np-ink) !important;
+  transform: skewX(-10deg);
+  box-shadow: 3px 3px 0 var(--np-crimson) !important;
+  filter: none !important;
+  font-weight: 900 !important;
+  font-style: italic;
+}
+
+/* --- 7. ALL MODALS, BANKER CALL, ACT 2 MARITIME CARDS & VERDICT (NEO-POP) --- */
+.v-modal,
+.ornate-modal {
+  border-image: none !important;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255, 23, 68, 0.2), transparent 42%),
+    radial-gradient(circle at 0% 100%, rgba(255, 230, 0, 0.12), transparent 42%),
+    #0e1018 !important;
+  border: 3px solid var(--np-ivory) !important;
+  border-top: 6px solid var(--np-yellow) !important;
+  border-radius: 6px !important;
+  box-shadow: 7px 7px 0 var(--np-crimson), 0 24px 64px rgba(0, 0, 0, 0.92) !important;
+  filter: none !important;
+  padding: 12px 13px 13px !important;
+}
+
+.v-modal h2,
+.v-modal h3,
+.verdict-title {
+  color: var(--np-ivory) !important;
+  text-shadow: 2px 2px 0 var(--np-crimson) !important;
+  font-weight: 900 !important;
+  font-style: italic;
+}
+
+/* High-Contrast Offer & Cash Readout Banners */
+.v-offer-box,
+.intr-offer-box,
+.bid-price-banner,
+.b-stat.hi,
+.v-cash-main,
+.port-top-bar {
+  border-image: none !important;
+  background: var(--np-ink) !important;
+  border: 2px solid var(--np-yellow) !important;
+  border-left: 6px solid var(--np-crimson) !important;
+  border-radius: 3px !important;
+  box-shadow: 4px 4px 0 rgba(255, 230, 0, 0.45) !important;
+  filter: none !important;
+  padding: 8px 12px !important;
+}
+
+.port-top-bar {
+  padding: 6px 10px !important;
+  box-shadow: 0 4px 0 var(--np-crimson) !important;
+}
+
+.banker-offer-amount,
+.intr-offer-box strong,
+.v-cash-main strong,
+#bridge-won-val,
+#bid-current-val,
+#port-cash-val {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  color: var(--np-yellow) !important;
+  text-shadow: 2px 2px 0 var(--np-crimson) !important;
+  filter: none !important;
+  font-weight: 900 !important;
+  font-style: italic;
+}
+
+/* Sub-panels & Roast Box */
+.v-compare-grid,
+.b-stat:not(.hi),
+.v-cash-gap,
+.verdict-roast-box,
+.reveal-reina-line,
+.bid-feed,
+.unbox-pnl-strip,
+.appraisal-chart-wrap,
+.comic-topbar,
+.comic-caption-box {
+  border-image: none !important;
+  background: var(--np-surface) !important;
+  border: 1.5px solid rgba(248, 249, 252, 0.2) !important;
+  border-left: 4px solid var(--np-yellow) !important;
+  border-radius: 3px !important;
+  padding: 7px 10px !important;
+}
+
+.verdict-roast-box {
+  border-left: 4px solid var(--np-crimson) !important;
+}
+
+.verdict-tier-badge,
+.verdict-code-badge,
+.reveal-case-tag,
+.item-wrap-tag {
+  border-image: none !important;
+  background: var(--np-yellow) !important;
+  border: 2px solid var(--np-ink) !important;
+  color: var(--np-ink) !important;
+  transform: skewX(-10deg);
+  box-shadow: 2px 2px 0 var(--np-crimson) !important;
+  padding: 2px 10px !important;
+}
+
+.reveal-verdict-chip,
+.interrupt-alert-bar {
+  border-image: none !important;
+  background: var(--np-crimson) !important;
+  border: 2px solid var(--np-ink) !important;
+  color: var(--np-ivory) !important;
+  transform: skewX(-6deg);
+  box-shadow: 3px 3px 0 var(--np-yellow) !important;
+  padding: 3px 12px !important;
+}
+
+/* Act 2 ZZZ Street-Industrial Container & Crate Cards */
+.container-card,
+.bid-hero-card,
+.summary-card,
+.swap-choice-card {
+  border-image: none !important;
+  background:
+    linear-gradient(135deg, rgba(255, 230, 0, 0.06), transparent 36%),
+    #131622 !important;
+  border: 2px solid var(--np-ivory) !important;
+  border-top: 5px solid var(--np-yellow) !important;
+  border-radius: 4px !important;
+  box-shadow: 5px 5px 0 var(--np-crimson) !important;
+  filter: none !important;
+  padding: 9px 10px !important;
+}
+
+.crate-card {
+  border-image: none !important;
+  background: #141724 !important;
+  border: 2px solid rgba(248, 249, 252, 0.35) !important;
+  border-bottom: 4px solid var(--np-yellow) !important;
+  border-radius: 4px !important;
+  box-shadow: 3px 3px 0 var(--np-ink) !important;
+  filter: none !important;
+  padding: 6px 5px !important;
+}
+
+.crate-card:hover:not(:disabled) {
+  border-color: var(--np-yellow) !important;
+  box-shadow: 4px 4px 0 var(--np-crimson) !important;
+  transform: translateY(-2px);
+}
+
+.crate-card.opened {
+  background: #0e1019 !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  border-bottom-color: var(--np-cyan) !important;
+}
+
+.crate-card.opened.rarity-epic,
+.crate-card.opened.rarity-legend {
+  background: linear-gradient(160deg, #ffe600, #ffb800) !important;
+  border-color: var(--np-ink) !important;
+  border-bottom-color: var(--np-crimson) !important;
+  box-shadow: 3px 3px 0 var(--np-crimson) !important;
+}
+
+/* Intro Splash Neo-Pop Polish */
+.intro-tagline {
+  border-image: none !important;
+  background: var(--np-crimson) !important;
+  border: 2px solid var(--np-ink) !important;
+  color: var(--np-ivory) !important;
+  transform: skewX(-6deg);
+  box-shadow: 3px 3px 0 var(--np-yellow);
+  padding: 4px 10px !important;
+}
+
+.verdict-cg-frame {
+  border: 3px solid var(--np-yellow) !important;
+  box-shadow: 5px 5px 0 var(--np-crimson) !important;
+}
+
+/* Progressive 4-Tile Appraisal Neo-Pop Styling */
+.item-art-stage {
+  border: 3px solid var(--np-yellow) !important;
+  box-shadow: 5px 5px 0 var(--np-crimson) !important;
+  border-radius: 4px !important;
+}
+
+.puzzle-tile {
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 230, 0, 0.1) 0px 8px,
+      transparent 8px 16px
+    ),
+    #12141e !important;
+  border: 1.5px solid var(--np-yellow) !important;
+}
+
+.puzzle-tile span {
+  color: var(--np-yellow) !important;
+  text-shadow: 2px 2px 0 var(--np-crimson) !important;
+}
+
+.puzzle-tile:hover:not(.revealed) {
+  background: #22141e !important;
+  border-color: var(--np-crimson) !important;
+}
+
+/* Cut-In Neo-Pop Sharp Accent */
+.cutin-badge {
+  border-radius: 2px !important;
+  transform: skewX(-12deg);
+  background: var(--np-yellow) !important;
+  color: var(--np-ink) !important;
+  border: 2px solid var(--np-ink);
+  box-shadow: 3px 3px 0 var(--np-crimson) !important;
+}
+
+/* =========================================================================
+   ANIME UI ICONS (ZERO SYSTEM EMOJIS!) & ANIME CEL-SHADED ITEM FRAMING
+   ========================================================================= */
+.ui-ico {
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  object-fit: contain;
+  vertical-align: -3px;
+  margin-right: 4px;
+  flex-shrink: 0;
+  filter: drop-shadow(1px 1px 0 rgba(10, 11, 16, 0.85));
+  pointer-events: none;
+}
+
+.ui-ico.lg {
+  width: 22px;
+  height: 22px;
+  vertical-align: -5px;
+}
+
+.ui-ico.xl {
+  width: 44px;
+  height: 44px;
+  margin-right: 0;
+  vertical-align: middle;
+}
+
+.ui-ico.solo {
+  margin-right: 0;
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+}
+
+.gadget-btn .g-ico {
+  width: 22px !important;
+  height: 22px !important;
+  padding: 1px;
+  background: var(--np-ink);
+  border-radius: 3px;
+}
+
+.gadget-btn .g-ico .ui-ico {
+  width: 18px;
+  height: 18px;
+  margin-right: 0;
+  vertical-align: middle;
+}
+
+.v-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.v-icon-btn .ui-ico {
+  width: 17px;
+  height: 17px;
+  margin-right: 0;
+}
+
+/* Clean Neo-Pop Origin Tag (replaces flag emojis) */
+.origin-tag {
+  display: inline-block;
+  padding: 1px 5px;
+  margin-right: 4px;
+  background: var(--np-yellow);
+  color: var(--np-ink);
+  border: 1.5px solid var(--np-ink);
+  border-radius: 2px;
+  font-size: 9.5px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.4px;
+  transform: skewX(-8deg);
+  box-shadow: 1.5px 1.5px 0 var(--np-crimson);
+  vertical-align: 1px;
+}
+
+/* Anime Cel-Shaded Glossy Treatment for Item Artworks */
+.item-art-img,
+.crate-thumb-img {
+  filter: contrast(1.06) saturate(1.14) drop-shadow(0 3px 6px rgba(10, 11, 16, 0.72));
+}
+
+.crate-thumb-img {
+  width: 64px !important;
+  height: 64px !important;
+  object-fit: contain !important;
+  padding: 3px;
+  border: 2px solid rgba(255, 230, 0, 0.72);
+  border-radius: 6px;
+  background: radial-gradient(circle, rgba(255, 230, 0, 0.16), rgba(10, 11, 16, 0.92));
+  display: block;
+  margin: 0 auto 3px;
+}
+
+/* =========================================================================
+   ACT 1 ROGUELIKE TELEMETRY STRIP, SPECIAL CASE BADGES & 3-CHOOSE-1 DRAFT
+   ========================================================================= */
+.a1-rogue-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 2px 4px;
+  background: rgba(10, 11, 16, 0.88);
+  border-left: 3px solid var(--np-cyan);
+  border-right: 3px solid var(--np-yellow);
+  border-radius: 2px;
+}
+
+.rogue-chip {
+  font-size: 9.5px;
+  font-weight: 900;
+  padding: 1px 5px;
+  border-radius: 2px;
+  transform: skewX(-8deg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rogue-chip.build {
+  background: var(--np-ivory);
+  color: var(--np-ink);
+  border: 1px solid var(--np-ink);
+  max-width: 112px;
+}
+
+.rogue-chip.mult {
+  background: #231942;
+  color: #e0aaff;
+  border: 1px solid #c77dff;
+}
+
+.rogue-chip.mult.boosted {
+  background: #7209b7;
+  color: var(--np-yellow);
+  border-color: var(--np-yellow);
+  box-shadow: 0 0 8px rgba(199, 125, 255, 0.65);
+}
+
+.rogue-chip.vault {
+  background: #0f2922;
+  color: #5eead4;
+  border: 1px solid #10b981;
+}
+
+.rogue-chip.vault.has-cash {
+  background: #00e676;
+  color: var(--np-ink);
+  border-color: var(--np-ink);
+  box-shadow: 0 0 8px rgba(0, 230, 118, 0.65);
+}
+
+.rogue-chip.relics {
+  background: #28191e;
+  color: var(--np-yellow);
+  border: 1px solid var(--np-crimson);
+}
+
+.rogue-chip.fever {
+  background: #1a1f2e;
+  color: #94a3b8;
+  border: 1px solid #475569;
+}
+
+.rogue-chip.fever.hot {
+  background: #ff9f1c;
+  color: var(--np-ink);
+  border-color: var(--np-ink);
+}
+
+.rogue-chip.fever.on-fire {
+  background: var(--np-yellow);
+  color: var(--np-ink);
+  border-color: var(--np-crimson);
+  box-shadow: 0 0 10px rgba(255, 230, 0, 0.85);
+}
+
+.rogue-chip.fever.tilt-red {
+  background: var(--np-crimson);
+  color: var(--np-ivory);
+  border-color: var(--np-yellow);
+  box-shadow: 0 0 10px rgba(255, 23, 68, 0.85);
+}
+
+/* Boosted Live Prize Ladder Tile (reflects Roguelike cash increases!) */
+.prize-tile.boosted-val {
+  background: linear-gradient(135deg, #ffe600 0%, #c77dff 100%) !important;
+  color: var(--np-ink) !important;
+  border: 1.5px solid var(--np-ivory) !important;
+  box-shadow: 0 0 8px rgba(199, 125, 255, 0.8) !important;
+}
+
+.prize-tile.boosted-val.eliminated {
+  background: rgba(20, 22, 32, 0.65) !important;
+  color: #6b7280 !important;
+  box-shadow: none !important;
+}
+
+/* Studio / Rival Psychological Interference Ticker (动摇 vs 激将) */
+.interference-ticker {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 5px 8px;
+  margin: 4px 0;
+  background: rgba(14, 16, 24, 0.96);
+  border: 2px solid var(--np-ink);
+  border-left: 5px solid var(--np-yellow);
+  border-radius: 3px;
+  box-shadow: 3px 3px 0 var(--np-crimson);
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: var(--np-ivory);
+}
+
+.interference-ticker.stance-shake {
+  border-left-color: var(--np-cyan);
+  box-shadow: 3px 3px 0 rgba(0, 229, 255, 0.55);
+}
+
+.interference-ticker.stance-provoke {
+  border-left-color: var(--np-crimson);
+  box-shadow: 3px 3px 0 var(--np-yellow);
+}
+
+.interference-ticker .it-tag {
+  flex-shrink: 0;
+  padding: 1px 5px;
+  background: var(--np-yellow);
+  color: var(--np-ink);
+  font-weight: 900;
+  font-size: 9.5px;
+  border-radius: 2px;
+  transform: skewX(-10deg);
+}
+
+.interference-ticker.stance-provoke .it-tag {
+  background: var(--np-crimson);
+  color: var(--np-ivory);
+}
+
+.interference-ticker.stance-shake .it-tag {
+  background: var(--np-cyan);
+  color: var(--np-ink);
+}
+
+/* Push-Your-Luck Gambler Vow Button */
+.gambler-vow-btn {
+  width: 100%;
+  margin: 4px 0;
+  padding: 6px 10px;
+  background: #1b1626;
+  border: 2px dashed var(--np-yellow);
+  border-radius: 4px;
+  color: var(--np-yellow);
+  font-size: 10.5px;
+  font-weight: 900;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.12s ease;
+}
+
+.gambler-vow-btn.armed {
+  background: linear-gradient(135deg, #ff1744, #d90429);
+  border: 2px solid var(--np-yellow);
+  color: var(--np-ivory);
+  box-shadow: 0 0 14px rgba(255, 23, 68, 0.85);
+}
+
+/* Act 2 Container Mutator Pill & Sealed Crate Roguelike Badges */
+.cc-mutator-pill {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 2px 6px;
+  background: #231942;
+  color: var(--np-yellow);
+  border: 1.5px solid #c77dff;
+  border-radius: 2px;
+  font-size: 10px;
+  font-weight: 900;
+  transform: skewX(-6deg);
+}
+
+.crate-card.xray-glow:not(.opened) {
+  border-color: var(--np-yellow) !important;
+  box-shadow: 0 0 14px rgba(255, 230, 0, 0.9), 3px 3px 0 var(--np-crimson) !important;
+}
+
+.crate-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+  margin-bottom: 2px;
+}
+
+.crate-mini-tag {
+  font-size: 8.5px;
+  font-weight: 900;
+  padding: 1px 4px;
+  border-radius: 2px;
+  transform: skewX(-8deg);
+  border: 1px solid var(--np-ink);
+}
+
+.crate-mini-tag.heavy { background: var(--np-yellow); color: var(--np-ink); }
+.crate-mini-tag.light { background: #334155; color: #cbd5e1; }
+.crate-mini-tag.polish { background: #c77dff; color: var(--np-ink); }
+.crate-mini-tag.insure { background: var(--np-emerald); color: var(--np-ink); }
+.crate-mini-tag.xray { background: var(--np-crimson); color: var(--np-ivory); }
+
+.a2-tool-bar {
+  margin: 4px 0 !important;
+}
+
+/* =========================================================================
+   ALWAYS-VISIBLE LIVE WAREHOUSE PROFIT / LOSS TRACKER (ACT 2)
+   ========================================================================= */
+.unbox-profit-banner {
+  padding: 6px 9px;
+  border-radius: 3px;
+  border: 2px solid var(--np-ink);
+  border-left: 5px solid var(--np-crimson);
+  background: rgba(18, 12, 18, 0.96);
+  box-shadow: 3px 3px 0 var(--np-crimson);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.unbox-profit-banner.is-profit {
+  border-left-color: var(--np-emerald);
+  background: rgba(8, 28, 20, 0.96);
+  box-shadow: 3px 3px 0 var(--np-emerald);
+}
+
+.unbox-profit-banner.is-even {
+  border-left-color: var(--np-yellow);
+  background: rgba(28, 24, 10, 0.96);
+  box-shadow: 3px 3px 0 var(--np-yellow);
+}
+
+.upb-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+
+.upb-row strong {
+  color: #ff6b81;
+  font-weight: 900;
+}
+
+.unbox-profit-banner.is-profit .upb-row strong {
+  color: #2aff96;
+}
+
+.unbox-profit-banner.is-even .upb-row strong {
+  color: var(--np-yellow);
+}
+
+.upb-pct {
+  font-size: 10px;
+  font-weight: 900;
+  padding: 1px 6px;
+  border-radius: 2px;
+  transform: skewX(-10deg);
+  background: var(--np-crimson);
+  color: var(--np-ivory);
+}
+
+.unbox-profit-banner.is-profit .upb-pct {
+  background: var(--np-emerald);
+  color: var(--np-ink);
+}
+
+.unbox-profit-banner.is-even .upb-pct {
+  background: var(--np-yellow);
+  color: var(--np-ink);
+}
+
+.upb-track {
+  height: 7px;
+  background: #141724;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.upb-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff1744, #ff9f1c);
+  transition: width 0.3s ease;
+}
+
+.unbox-profit-banner.is-profit .upb-fill {
+  background: linear-gradient(90deg, #00e676, #ffe600);
+}
+
+.item-modal-pnl-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 9px;
+  margin-bottom: 6px;
+  border-radius: 3px;
+  border: 1.5px solid var(--np-crimson);
+  background: rgba(34, 12, 18, 0.95);
+  color: #ff9aa5;
+  font-size: 10.5px;
+  font-weight: 900;
+}
+
+.item-modal-pnl-bar.is-profit {
+  border-color: var(--np-emerald);
+  background: rgba(8, 32, 22, 0.95);
+  color: #5eead4;
+}
+
+.item-modal-pnl-bar strong {
+  color: var(--np-yellow);
+  font-style: italic;
+}
+
+.intr-pnl-preview {
+  display: block;
+  margin-top: 4px;
+  font-size: 10.5px;
+  font-weight: 900;
+  color: #5eead4;
+}
+
+.intr-pnl-preview.is-loss {
+  color: #ff8fa3;
+}
+
+/* =========================================================================
+   20 DISTINCT VERDICT ANIMATIONS (EVERY SINGLE TIER 1..20 HAS ITS OWN!)
+   ========================================================================= */
+.verdict-cg-frame {
+  position: relative;
+  overflow: hidden;
+}
+
+.verdict-meme-stamp {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 3px 9px;
+  background: var(--np-yellow);
+  color: var(--np-ink);
+  border: 2px solid var(--np-ink);
+  box-shadow: 3px 3px 0 var(--np-crimson);
+  font-size: 11px;
+  font-weight: 900;
+  font-style: italic;
+  transform: rotate(-4deg) skewX(-8deg);
+  z-index: 3;
+}
+
+.verdict-card.verdict-anim-1 { animation: vAnimChiliBurn 0.65s ease-out both; box-shadow: 7px 7px 0 #ff1744, 0 0 36px rgba(255, 50, 20, 0.75) !important; }
+.verdict-card.verdict-anim-1 .verdict-title { animation: vTextFlameJitter 0.45s ease-in-out 3; color: #ff9f1c !important; }
+.verdict-card.verdict-anim-1 .verdict-roast { animation: vFadeSlideUp 0.5s 0.12s both; }
+
+.verdict-card.verdict-anim-2 { animation: vAnimSeaBob 1.2s ease-in-out both; box-shadow: 7px 7px 0 #00b4d8, 0 0 32px rgba(0, 180, 216, 0.6) !important; }
+.verdict-card.verdict-anim-2 .verdict-title { animation: vTextWaveSway 1.6s ease-in-out infinite; color: #72efdd !important; }
+.verdict-card.verdict-anim-2 .verdict-roast { animation: vFadeSlideRight 0.55s 0.15s both; }
+
+.verdict-card.verdict-anim-3 { animation: vAnimSewing 0.5s linear 2; }
+.verdict-card.verdict-anim-3 .verdict-title { animation: vTextStaccato 0.14s linear 6; }
+.verdict-card.verdict-anim-3 .verdict-roast { animation: vFadeZoomIn 0.45s 0.15s both; }
+
+.verdict-card.verdict-anim-4 { animation: vAnimBearBow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.verdict-card.verdict-anim-4 .verdict-title { animation: vTextHeavyDrop 0.6s 0.1s both; }
+.verdict-card.verdict-anim-4 .verdict-roast { animation: vFadeSlideUp 0.5s 0.2s both; }
+
+.verdict-card.verdict-anim-5 { animation: vAnimBioWobble 0.95s ease-in-out both; border-top-color: #84cc16 !important; }
+.verdict-card.verdict-anim-5 .verdict-title { animation: vTextToxicPulse 1.1s ease-in-out infinite; color: #bef264 !important; }
+.verdict-card.verdict-anim-5 .verdict-roast { animation: vFadeBlurClear 0.6s 0.12s both; }
+
+.verdict-card.verdict-anim-6 { animation: vAnimKemu3 0.75s ease-in-out both; }
+.verdict-card.verdict-anim-6 .verdict-title { animation: vTextKemu3Twist 0.55s ease-in-out 3; }
+.verdict-card.verdict-anim-6 .verdict-roast { animation: vFadeBounceIn 0.55s 0.12s both; }
+
+.verdict-card.verdict-anim-7 { animation: vAnimHuskyDrag 0.65s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.verdict-card.verdict-anim-7 .verdict-title { animation: vTextZipSkew 0.55s 0.1s both; }
+.verdict-card.verdict-anim-7 .verdict-roast { animation: vFadeSlideLeft 0.5s 0.18s both; }
+
+.verdict-card.verdict-anim-8 { animation: vAnimGachaGlitch 0.65s steps(4) both; box-shadow: 7px 7px 0 #3b82f6 !important; }
+.verdict-card.verdict-anim-8 .verdict-title { animation: vTextGlitch 0.35s steps(3) 3; color: #93c5fd !important; }
+.verdict-card.verdict-anim-8 .verdict-roast { animation: vFadeSlideUp 0.45s 0.2s both; }
+
+.verdict-card.verdict-anim-9 { animation: vAnimGreenScreen 0.7s ease-out both; border-color: #22c55e !important; }
+.verdict-card.verdict-anim-9 .verdict-title { animation: vTextNeonFlash 0.8s ease-in-out 2; color: #4ade80 !important; }
+.verdict-card.verdict-anim-9 .verdict-roast { animation: vFadeZoomIn 0.5s 0.15s both; }
+
+.verdict-card.verdict-anim-10 { animation: vAnimBitter999 0.95s ease-out both; border-top-color: #a3e635 !important; }
+.verdict-card.verdict-anim-10 .verdict-title { animation: vTextSourSquish 0.7s 0.15s both; color: #d9f99d !important; }
+.verdict-card.verdict-anim-10 .verdict-roast { animation: vFadeBlurClear 0.55s 0.2s both; }
+
+.verdict-card.verdict-anim-11 { animation: vAnimRipContract 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; box-shadow: 7px 7px 0 #00e676 !important; }
+.verdict-card.verdict-anim-11 .verdict-title { animation: vTextPopGold 0.6s 0.1s both; color: #5eead4 !important; }
+.verdict-card.verdict-anim-11 .verdict-roast { animation: vFadeSlideUp 0.45s 0.15s both; }
+
+.verdict-card.verdict-anim-12 { animation: vAnimV50Bounce 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.verdict-card.verdict-anim-12 .verdict-title { animation: vTextBouncePop 0.65s 0.12s both; color: #ffe600 !important; }
+.verdict-card.verdict-anim-12 .verdict-roast { animation: vFadeSlideRight 0.45s 0.15s both; }
+
+.verdict-card.verdict-anim-13 { animation: vAnimBobaSquish 0.7s ease-out both; }
+.verdict-card.verdict-anim-13 .verdict-title { animation: vTextJelly 0.75s 0.1s both; color: #67e8f9 !important; }
+.verdict-card.verdict-anim-13 .verdict-roast { animation: vFadeZoomIn 0.5s 0.18s both; }
+
+.verdict-card.verdict-anim-14 { animation: vAnimBossSnap 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.verdict-card.verdict-anim-14 .verdict-title { animation: vTextLetterSpread 0.65s 0.1s both; }
+.verdict-card.verdict-anim-14 .verdict-roast { animation: vFadeSlideUp 0.45s 0.2s both; }
+
+.verdict-card.verdict-anim-15 { animation: vAnimDriftIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.verdict-card.verdict-anim-15 .verdict-title { animation: vTextZipSkew 0.6s 0.12s both; color: #93c5fd !important; }
+.verdict-card.verdict-anim-15 .verdict-roast { animation: vFadeSlideLeft 0.45s 0.18s both; }
+
+.verdict-card.verdict-anim-16 { animation: vAnimRoleFlip 0.75s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.verdict-card.verdict-anim-16 .verdict-title { animation: vTextPopGold 0.6s 0.2s both; color: #a5b4fc !important; }
+.verdict-card.verdict-anim-16 .verdict-roast { animation: vFadeBlurClear 0.55s 0.22s both; }
+
+.verdict-card.verdict-anim-17 { animation: vAnimCraneDrop 0.68s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.verdict-card.verdict-anim-17 .verdict-title { animation: vTextHeavyDrop 0.55s 0.15s both; color: #c4b5fd !important; }
+.verdict-card.verdict-anim-17 .verdict-roast { animation: vFadeBounceIn 0.5s 0.2s both; }
+
+.verdict-card.verdict-anim-18 { animation: vAnimIdolEncore 0.8s ease-out both; box-shadow: 7px 7px 0 #e879f9, 0 0 38px rgba(232, 121, 249, 0.65) !important; }
+.verdict-card.verdict-anim-18 .verdict-title { animation: vTextNeonFlash 0.9s ease-in-out infinite; color: #f5d0fe !important; }
+.verdict-card.verdict-anim-18 .verdict-roast { animation: vFadeSlideUp 0.5s 0.15s both; }
+
+.verdict-card.verdict-anim-19 { animation: vAnimMuyuPulse 0.85s ease-out both; box-shadow: 7px 7px 0 #fbbf24, 0 0 34px rgba(251, 191, 36, 0.65) !important; }
+.verdict-card.verdict-anim-19 .verdict-title { animation: vTextZenFloat 1.5s ease-in-out infinite; color: #fde68a !important; }
+.verdict-card.verdict-anim-19 .verdict-roast { animation: vFadeZoomIn 0.55s 0.16s both; }
+
+.verdict-card.verdict-anim-20 { animation: vAnimCosmicGod 0.95s cubic-bezier(0.22, 1, 0.36, 1) both; border-color: #ffe600 !important; box-shadow: 0 0 0 3px #ff1744, 0 0 55px rgba(255, 230, 0, 0.92) !important; }
+.verdict-card.verdict-anim-20 .verdict-title { animation: vTextGodGlow 1.3s ease-in-out infinite; color: #ffe600 !important; }
+.verdict-card.verdict-anim-20 .verdict-roast { animation: vFadeBounceIn 0.6s 0.18s both; }
+
+.verdict-card .verdict-meme-stamp { animation: vStampSlam 0.45s 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.verdict-card .verdict-taunt { animation: vFadeSlideUp 0.45s 0.3s both; }
+
+@keyframes vAnimChiliBurn { 0%{transform:scale(0.86) translate(0,0)} 20%{transform:scale(1.03) translate(-6px,-3px)} 40%{transform:translate(6px,3px)} 60%{transform:translate(-5px,2px)} 80%{transform:translate(4px,-2px)} 100%{transform:scale(1) translate(0,0)} }
+@keyframes vAnimSeaBob { 0%{opacity:0;transform:translateY(28px) rotate(-3deg)} 50%{opacity:1;transform:translateY(-6px) rotate(2deg)} 75%{transform:translateY(4px) rotate(-1deg)} 100%{transform:translateY(0) rotate(0)} }
+@keyframes vAnimSewing { 0%,100%{transform:translateY(0)} 25%{transform:translateY(-4px)} 50%{transform:translateY(3px)} 75%{transform:translateY(-3px)} }
+@keyframes vAnimBearBow { 0%{opacity:0;transform:perspective(600px) rotateX(28deg) translateY(-16px)} 65%{opacity:1;transform:perspective(600px) rotateX(-8deg)} 100%{transform:perspective(600px) rotateX(0)} }
+@keyframes vAnimBioWobble { 0%{opacity:0;transform:scale(0.85) rotate(-5deg)} 45%{opacity:1;transform:scale(1.03) rotate(3deg)} 75%{transform:rotate(-2deg)} 100%{transform:scale(1) rotate(0)} }
+@keyframes vAnimKemu3 { 0%{transform:skewX(-14deg) translateX(-18px)} 35%{transform:skewX(12deg) translateX(14px)} 70%{transform:skewX(-7deg) translateX(-6px)} 100%{transform:skewX(0) translateX(0)} }
+@keyframes vAnimHuskyDrag { 0%{opacity:0;transform:translateX(120px) skewX(-22deg)} 70%{opacity:1;transform:translateX(-10px) skewX(6deg)} 100%{transform:translateX(0) skewX(0)} }
+@keyframes vAnimGachaGlitch { 0%{opacity:0;transform:translateX(-10px);filter:hue-rotate(90deg)} 50%{opacity:1;transform:translateX(8px);filter:contrast(1.6)} 100%{transform:translateX(0);filter:none} }
+@keyframes vAnimGreenScreen { 0%{opacity:0;transform:scaleY(0.4)} 70%{opacity:1;transform:scaleY(1.05)} 100%{transform:scaleY(1)} }
+@keyframes vAnimBitter999 { 0%{transform:translateX(-30px)} 55%{transform:translateX(8px) scaleX(0.95)} 78%{transform:translateX(-6px) scaleX(1.04)} 100%{transform:translateX(0) scaleX(1)} }
+@keyframes vAnimRipContract { 0%{opacity:0;transform:scale(1.18) rotate(3deg)} 65%{opacity:1;transform:scale(0.96) rotate(-1deg)} 100%{transform:scale(1) rotate(0)} }
+@keyframes vAnimV50Bounce { 0%{opacity:0;transform:scale(0.6) translateY(40px)} 60%{opacity:1;transform:scale(1.06) translateY(-8px)} 100%{transform:scale(1) translateY(0)} }
+@keyframes vAnimBobaSquish { 0%{opacity:0;transform:scale(1.25,0.72)} 50%{opacity:1;transform:scale(0.9,1.12)} 75%{transform:scale(1.04,0.96)} 100%{transform:scale(1,1)} }
+@keyframes vAnimBossSnap { 0%{opacity:0;transform:scale(1.22);filter:brightness(1.8)} 100%{opacity:1;transform:scale(1);filter:none} }
+@keyframes vAnimDriftIn { 0%{opacity:0;transform:translateX(-110px) skewX(24deg) rotate(-5deg)} 68%{opacity:1;transform:translateX(12px) skewX(-8deg) rotate(2deg)} 100%{transform:translateX(0) skewX(0) rotate(0)} }
+@keyframes vAnimRoleFlip { 0%{opacity:0;transform:perspective(800px) rotateY(-85deg)} 70%{opacity:1;transform:perspective(800px) rotateY(10deg)} 100%{transform:perspective(800px) rotateY(0)} }
+@keyframes vAnimCraneDrop { 0%{opacity:0;transform:translateY(-90px)} 72%{opacity:1;transform:translateY(8px) scaleY(0.95)} 100%{transform:translateY(0) scaleY(1)} }
+@keyframes vAnimIdolEncore { 0%{opacity:0;transform:scale(0.82);filter:saturate(2) brightness(1.5)} 100%{opacity:1;transform:scale(1);filter:none} }
+@keyframes vAnimMuyuPulse { 0%{opacity:0;transform:scale(0.88)} 50%{opacity:1;transform:scale(1.04)} 100%{transform:scale(1)} }
+@keyframes vAnimCosmicGod { 0%{opacity:0;transform:translateY(45px) scale(0.8);filter:brightness(2)} 65%{opacity:1;transform:translateY(-6px) scale(1.04)} 100%{transform:translateY(0) scale(1);filter:none} }
+
+@keyframes vStampSlam { 0%{opacity:0;transform:scale(2.4) rotate(14deg)} 100%{opacity:1;transform:scale(1) rotate(-4deg) skewX(-8deg)} }
+@keyframes vFadeSlideUp { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+@keyframes vFadeSlideRight { from{opacity:0;transform:translateX(-18px)} to{opacity:1;transform:translateX(0)} }
+@keyframes vFadeSlideLeft { from{opacity:0;transform:translateX(18px)} to{opacity:1;transform:translateX(0)} }
+@keyframes vFadeZoomIn { from{opacity:0;transform:scale(0.9)} to{opacity:1;transform:scale(1)} }
+@keyframes vFadeBlurClear { from{opacity:0;filter:blur(5px)} to{opacity:1;filter:none} }
+@keyframes vFadeBounceIn { 0%{opacity:0;transform:scale(0.88)} 65%{opacity:1;transform:scale(1.04)} 100%{transform:scale(1)} }
+@keyframes vTextFlameJitter { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-3px)} 75%{transform:translateX(3px)} }
+@keyframes vTextWaveSway { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-3px)} }
+@keyframes vTextStaccato { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-2px)} }
+@keyframes vTextHeavyDrop { from{opacity:0;transform:translateY(-22px)} to{opacity:1;transform:translateY(0)} }
+@keyframes vTextToxicPulse { 0%,100%{filter:brightness(1)} 50%{filter:brightness(1.35)} }
+@keyframes vTextKemu3Twist { 0%,100%{transform:skewX(0)} 33%{transform:skewX(-12deg)} 66%{transform:skewX(12deg)} }
+@keyframes vTextZipSkew { from{opacity:0;transform:translateX(30px) skewX(-18deg)} to{opacity:1;transform:translateX(0) skewX(0)} }
+@keyframes vTextGlitch { 0%{transform:translate(-2px,1px)} 50%{transform:translate(3px,-1px)} 100%{transform:translate(0,0)} }
+@keyframes vTextNeonFlash { 0%,100%{text-shadow:2px 2px 0 #ff1744} 50%{text-shadow:0 0 14px #ffe600, 2px 2px 0 #ff1744} }
+@keyframes vTextSourSquish { 0%{transform:scaleX(1)} 40%{transform:scaleX(0.86) scaleY(1.12)} 100%{transform:scaleX(1)} }
+@keyframes vTextPopGold { 0%{opacity:0;transform:scale(0.72)} 70%{opacity:1;transform:scale(1.08)} 100%{transform:scale(1)} }
+@keyframes vTextBouncePop { 0%{opacity:0;transform:translateY(14px) scale(0.8)} 65%{opacity:1;transform:translateY(-4px) scale(1.06)} 100%{transform:translateY(0) scale(1)} }
+@keyframes vTextJelly { 0%{transform:scale(1.18,0.82)} 50%{transform:scale(0.92,1.1)} 100%{transform:scale(1,1)} }
+@keyframes vTextLetterSpread { from{opacity:0;letter-spacing:6px} to{opacity:1;letter-spacing:0.5px} }
+@keyframes vTextZenFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
+@keyframes vTextGodGlow { 0%,100%{text-shadow:0 0 12px #ffe600, 2px 2px 0 #ff1744} 50%{text-shadow:0 0 26px #fff, 0 0 14px #ffe600, 2px 2px 0 #ff1744} }
+
+/* Special Tagged Briefcases on the 26-Case Grid */
+.case-special-tag {
+  position: absolute;
+  top: -4px;
+  right: -3px;
+  z-index: 4;
+  font-size: 8px;
+  font-weight: 900;
+  line-height: 1.1;
+  padding: 1px 4px;
+  border-radius: 2px;
+  border: 1px solid var(--np-ink);
+  transform: skewX(-10deg);
+  pointer-events: none;
+  box-shadow: 1.5px 1.5px 0 var(--np-ink);
+}
+
+.case-special-tag.sp-recharge {
+  background: var(--np-cyan);
+  color: var(--np-ink);
+}
+
+.case-special-tag.sp-mult {
+  background: #c77dff;
+  color: var(--np-ink);
+}
+
+.case-special-tag.sp-vault {
+  background: var(--np-yellow);
+  color: var(--np-ink);
+}
+
+.case-special-tag.sp-curse {
+  background: var(--np-crimson);
+  color: var(--np-ivory);
+}
+
+.case-slot.has-special:not(.opened):not(.is-personal) img.case-prop-img {
+  filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.7)) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.82));
+}
+
+.case-slot.sp-curse:not(.opened):not(.is-personal) img.case-prop-img {
+  filter: drop-shadow(0 0 6px rgba(255, 23, 68, 0.85)) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.82));
+}
+
+/* 3-Choose-1 Roguelike Draft Overlay */
+.rogue-draft-card {
+  max-width: 390px;
+}
+
+.rogue-draft-eyebrow {
+  display: inline-block;
+  background: var(--np-crimson);
+  color: var(--np-ivory);
+  border: 2px solid var(--np-ink);
+  transform: skewX(-10deg);
+  box-shadow: 3px 3px 0 var(--np-yellow);
+  padding: 2px 10px;
+  font-size: 10.5px;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.rogue-draft-sub {
+  font-size: 11.5px;
+  color: #cbd5e1;
+  margin: 4px 0 10px;
+}
+
+.rogue-draft-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rogue-pick-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 9px 11px;
+  background: linear-gradient(135deg, rgba(255, 230, 0, 0.08), rgba(18, 20, 30, 0.96));
+  border: 2px solid var(--np-ivory);
+  border-left: 5px solid var(--np-yellow);
+  border-radius: 4px;
+  box-shadow: 4px 4px 0 var(--np-crimson);
+  color: var(--np-ivory);
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.rogue-pick-btn:hover {
+  transform: translate(-2px, -2px);
+  background: linear-gradient(135deg, rgba(255, 230, 0, 0.22), rgba(28, 31, 46, 0.98));
+  border-color: var(--np-yellow);
+}
+
+.rogue-pick-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--np-crimson);
+}
+
+.rogue-pick-ico {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--np-ink);
+  border: 2px solid var(--np-yellow);
+  border-radius: 4px;
+  transform: skewX(-6deg);
+}
+
+.rogue-pick-ico img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.rogue-pick-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.rogue-pick-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+
+.rogue-pick-name {
+  font-size: 13.5px;
+  font-weight: 900;
+  color: var(--np-yellow);
+  font-style: italic;
+}
+
+.rogue-pick-tag {
+  font-size: 9.5px;
+  font-weight: 900;
+  background: var(--np-crimson);
+  color: var(--np-ivory);
+  padding: 1px 6px;
+  border-radius: 2px;
+  transform: skewX(-8deg);
+}
+
+.rogue-pick-desc {
+  font-size: 11px;
+  line-height: 1.38;
+  color: #e2e8f0;
+}
+
+/* Debt vs Cleared 20-Tier Verdict Ladder Split Marker */
+.tl-seg.debt-clear-line {
+  border-left: 2px solid var(--np-emerald);
+}
+
+.tl-seg.debt-lit {
+  background: var(--np-crimson) !important;
+}
+
+.tl-seg.rich-lit {
+  background: var(--np-emerald) !important;
+}

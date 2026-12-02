@@ -1,0 +1,1174 @@
+/* ==========================================================================
+   《百万撤离》电影版全幕统一视觉系统 (Cinema Thriller CSS)
+   色板：石墨黑 #0d1013 + 钢板灰 #15191d + 骨白 #f0f1ed + 信号红 #d9222a + 琥珀 #f2c879
+   特征：切角按钮 (--cut)、真卷帘门钢库、第一人称持钥匙/握拳、高张力分屏来电
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+  --ink: #0d1013;
+  --panel: #15191d;
+  --panel-hi: #232a30;
+  --line: #3a434b;
+  --bone: #f0f1ed;
+  --mute: #9aa5ad;
+  --red: #d9222a;
+  --red-l: #ff5a5f;
+  --amber: #f2c879;
+  --green-ok: #2ecc71;
+  --num: 'Bahnschrift', 'DIN Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
+  --font: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif;
+  --cut: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+
+body {
+  background: #050607 !important;
+  color: var(--bone) !important;
+  font-family: var(--font) !important;
+}
+
+#outer-ambient {
+  background: radial-gradient(circle at 50% 20%, rgba(217, 34, 42, 0.12), #050607 65%) !important;
+}
+
+#portrait-shell {
+  background: var(--ink) !important;
+  border-color: #252c33 !important;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.9) !important;
+}
+
+/* 第一幕电影钢库背景 */
+body.act-1 #stage-backdrop {
+  background: #0b0e11 url('./assets/cinema/bg_vault.jpg') 50% 0 / cover no-repeat !important;
+  filter: brightness(0.92) contrast(1.06) !important;
+}
+body.act-1 #stage-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(13, 16, 19, 0.55) 0%, rgba(13, 16, 19, 0.12) 40%, rgba(13, 16, 19, 0.88) 92%, #0d1013 100%);
+  pointer-events: none;
+}
+
+/* 第二幕背景（由 act2_tv.css 接管，避免旧图 404） */
+body.act-2 #stage-backdrop {
+  background: #030a1c !important;
+}
+
+/* 彻底关闭旧霓虹微条与横穿屏幕的旧弹幕层，避免遮挡门洞 */
+#cine-prize-ribbon,
+body.act-1 #live-danmaku-layer {
+  display: none !important;
+}
+
+/* ==========================================================================
+   1. 顶部电影版 HUD（头像+直播人数 | 还欠 $1,000,000 | 紧凑工具）
+   ========================================================================== */
+.v-hud {
+  background: linear-gradient(180deg, rgba(8, 10, 12, 0.95) 0%, rgba(13, 16, 19, 0.78) 100%) !important;
+  border-bottom: 1px solid rgba(74, 83, 91, 0.45) !important;
+  padding: 6px 10px 4px !important;
+  box-shadow: none !important;
+}
+.v-hud-row1 {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-height: 44px;
+}
+.v-brand {
+  display: flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  flex: 0 0 auto !important;
+}
+.v-logo,
+.act-pill,
+.cine-wealth-pill,
+.cine-drawer-btn,
+.v-million-bar {
+  display: none !important;
+}
+.cinema-hero-avatar {
+  width: 34px;
+  height: 34px;
+  object-fit: cover;
+  border: 1.5px solid var(--bone);
+  display: block;
+}
+.live-pill {
+  background: var(--red) !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 2px 6px !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.04em;
+}
+.live-pill .live-dot {
+  display: none !important;
+}
+.cinema-viewers-num {
+  font: 700 16px/1 var(--num);
+  color: var(--bone);
+  letter-spacing: 0.02em;
+}
+.cinema-debt-box {
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1;
+}
+.cinema-debt-box small {
+  font-size: 11px;
+  color: var(--mute);
+  font-weight: 700;
+}
+.cinema-debt-box b {
+  margin-top: 2px;
+  font: 700 22px/1 var(--num);
+  font-variant-numeric: tabular-nums;
+  color: var(--bone);
+  border-bottom: 3px solid var(--red);
+  padding-bottom: 2px;
+}
+.cinema-debt-box.cleared b {
+  color: var(--amber);
+  border-bottom-color: var(--amber);
+}
+.v-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  margin-left: 6px;
+}
+.v-icon-btn,
+.v-mini-btn {
+  background: rgba(35, 42, 48, 0.9) !important;
+  color: var(--bone) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  height: 30px !important;
+  padding: 0 7px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+.v-mini-btn.danger {
+  background: var(--red) !important;
+  border-color: var(--red) !important;
+  color: #fff !important;
+}
+
+/* ==========================================================================
+   2. 第一幕电影版主舞台（回合电话轨道 + 大标题 + 4x3钢门 + 元莹&持钥匙手 + 底栏）
+   ========================================================================== */
+#act1-view {
+  position: relative !important;
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 4px 12px 0 !important;
+  gap: 5px !important;
+  overflow: hidden !important;
+}
+
+/* 5 轮电话进度轨道 */
+.cinema-track {
+  margin: 0;
+  padding: 0 2px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  flex: 0 0 auto;
+}
+.cinema-track li {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex: var(--n) 1 0;
+  color: #6d7780;
+}
+.cinema-track i {
+  height: 4px;
+  flex: 1;
+  background: #3d464e;
+  transition: background 0.25s;
+}
+.cinema-track i.on {
+  background: var(--bone);
+}
+.cinema-track .trk-phone {
+  font-size: 12px;
+  line-height: 1;
+  opacity: 0.65;
+}
+.cinema-track li.now .trk-phone {
+  color: var(--red-l);
+  opacity: 1;
+  transform: scale(1.15);
+}
+.cinema-track li.done .trk-phone {
+  color: var(--bone);
+  opacity: 1;
+}
+
+/* 隐藏旧状态条，改用极简电影大字指令 + 肉鸽微标签 */
+.a1-status-strip {
+  display: none !important;
+}
+
+#stage-prompt-banner.v-prompt-banner {
+  display: block !important;
+  background: rgba(8, 10, 12, 0.88) !important;
+  border: none !important;
+  border-left: 4px solid var(--red) !important;
+  border-radius: 0 !important;
+  color: var(--bone) !important;
+  font-size: 20px !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  text-align: left !important;
+  padding: 4px 12px !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  text-shadow: 0 2px 6px #000 !important;
+}
+#stage-prompt-banner .hl-gold {
+  color: var(--amber) !important;
+}
+
+/* 肉鸽状态微条（流派 / 倍率 / 私房钱 / 遗物） */
+#a1-rogue-strip.a1-rogue-strip {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  gap: 5px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  scrollbar-width: none;
+}
+#a1-rogue-strip::-webkit-scrollbar {
+  display: none;
+}
+#a1-rogue-strip .rogue-chip {
+  background: rgba(21, 25, 29, 0.92) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  color: var(--bone) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  padding: 2px 7px !important;
+  white-space: nowrap;
+  box-shadow: none !important;
+}
+#a1-rogue-strip .rogue-chip.build {
+  border-color: var(--amber) !important;
+  color: var(--amber) !important;
+}
+#a1-rogue-strip .rogue-chip.mult {
+  border-color: var(--red-l) !important;
+  color: var(--red-l) !important;
+}
+
+/* 4×3 真实钢卷帘门阵列 */
+.a1-stage-wrap {
+  position: relative !important;
+  flex: 0 0 auto !important;
+  padding: 2px 0 !important;
+}
+.a1-arena {
+  display: block !important;
+  padding: 0 !important;
+}
+.v-ladder {
+  display: none !important;
+}
+.a1-gadget-bar.floating-rail {
+  display: none !important;
+}
+
+#case-tiers.v-case-grid {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+#case-tiers .tier-row.case-tier-row {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  width: 100% !important;
+}
+#case-tiers .row-radar-badge {
+  position: absolute !important;
+  z-index: 6 !important;
+  right: -12px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  background: var(--red) !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 3px 4px !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  writing-mode: vertical-rl !important;
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7) !important;
+}
+
+#case-tiers .case-slot.door-slot {
+  position: relative !important;
+  height: 58px !important;
+  min-height: 58px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 1px solid #07090b !important;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.65) !important;
+  background: #111 url('./assets/cinema/bay.jpg') 50% 45% / cover no-repeat !important;
+  overflow: hidden !important;
+  transition: filter 0.18s, transform 0.12s !important;
+}
+#case-tiers .case-slot.door-slot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('./assets/cinema/shutter.jpg') 50% 0 / 100% 100% no-repeat;
+  transition: transform 0.65s cubic-bezier(0.6, 0, 0.2, 1);
+  z-index: 1;
+}
+#case-tiers .case-slot.door-slot:hover:not(:disabled) {
+  filter: brightness(1.3);
+}
+#case-tiers .case-slot.door-slot:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* 门号 */
+#case-tiers .door-slot .door-num-badge {
+  position: absolute !important;
+  z-index: 3 !important;
+  left: 8px !important;
+  bottom: 3px !important;
+  top: auto !important;
+  transform: none !important;
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+  font: 700 26px/1 var(--num) !important;
+  color: var(--bone) !important;
+  text-shadow: 0 2px 4px #000 !important;
+}
+
+/* 我的门：信号红钢门 */
+#case-tiers .door-slot.is-personal,
+#case-tiers .door-slot.personal {
+  outline: 2px solid var(--red) !important;
+}
+#case-tiers .door-slot.is-personal::before,
+#case-tiers .door-slot.personal::before {
+  background: linear-gradient(rgba(168, 16, 24, 0.68), rgba(168, 16, 24, 0.68)),
+    url('./assets/cinema/shutter.jpg') 50% 0 / 100% 100% no-repeat !important;
+}
+#case-tiers .door-slot.is-personal .case-plate,
+#case-tiers .door-slot.personal .case-plate {
+  position: absolute !important;
+  z-index: 4 !important;
+  right: 0 !important;
+  top: 0 !important;
+  left: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  padding: 2px 7px !important;
+  background: var(--red) !important;
+  color: #fff !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  line-height: 18px !important;
+}
+
+/* 已开门：卷帘拉起，露出混凝土门洞里的金额 */
+#case-tiers .door-slot.opened::before {
+  transform: translateY(-92%) !important;
+}
+#case-tiers .door-slot.opened .door-num-badge {
+  left: 6px !important;
+  bottom: 3px !important;
+  font-size: 12px !important;
+  color: var(--mute) !important;
+}
+#case-tiers .door-slot.opened .case-plate {
+  position: absolute !important;
+  inset: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  transform: none !important;
+  z-index: 2 !important;
+  display: grid !important;
+  place-items: center !important;
+  background: transparent !important;
+  font: 700 20px/1 var(--num) !important;
+  color: var(--mute) !important;
+  text-shadow: 0 2px 5px #000 !important;
+}
+#case-tiers .door-slot.opened.was-high .case-plate {
+  color: var(--red-l) !important;
+}
+
+/* 特殊门角标 & 扫描标记 */
+#case-tiers .door-slot .case-special-tag {
+  position: absolute !important;
+  z-index: 4 !important;
+  right: 0 !important;
+  top: 0 !important;
+  left: auto !important;
+  border-radius: 0 !important;
+  padding: 1px 6px !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.02em;
+}
+#case-tiers .door-slot .case-scan-badge {
+  position: absolute !important;
+  z-index: 4 !important;
+  right: 4px !important;
+  bottom: 4px !important;
+  top: auto !important;
+  border-radius: 0 !important;
+  padding: 1px 6px !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+}
+#case-tiers .door-slot .case-scan-badge.hot {
+  background: var(--red) !important;
+  color: #fff !important;
+}
+#case-tiers .door-slot .case-scan-badge.cold {
+  background: var(--bone) !important;
+  color: var(--ink) !important;
+}
+#case-tiers.scan-aiming .door-slot:not(.opened):not(.personal),
+#case-tiers.swap-aiming .door-slot:not(.opened):not(.personal),
+#case-tiers.radar-aiming .door-slot:not(.opened) {
+  outline: 2px solid var(--bone) !important;
+}
+#case-tiers.scan-aiming .door-slot.opened,
+#case-tiers.scan-aiming .door-slot.personal,
+#case-tiers.swap-aiming .door-slot.opened,
+#case-tiers.swap-aiming .door-slot.personal {
+  filter: brightness(0.45);
+}
+
+/* 仓库地板沉浸层（左侧元莹立绘 + 2行轻弹幕 | 右侧第一人称持钥匙手） */
+.cinema-floor-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 150px;
+  pointer-events: none;
+  overflow: visible;
+}
+.cinema-yuanying {
+  position: absolute;
+  left: -14px;
+  bottom: -24px;
+  height: 258px;
+  width: auto;
+  max-width: none;
+  filter: drop-shadow(0 0 14px rgba(0, 0, 0, 0.85));
+  transition: transform 0.25s;
+}
+.cinema-hand-key {
+  position: absolute;
+  right: -12px;
+  bottom: -14px;
+  width: 122px;
+  filter: drop-shadow(0 0 12px rgba(0, 0, 0, 0.8));
+}
+.cinema-hand-key img {
+  width: 100%;
+  display: block;
+}
+.cinema-hand-key b {
+  position: absolute;
+  left: 13.5%;
+  top: 41.5%;
+  transform: translate(-50%, -50%);
+  font: 700 20px/1 var(--num);
+  color: var(--bone);
+  text-shadow: 0 1px 3px #000;
+}
+.cinema-bump {
+  animation: cinemaBump 0.35s ease-out;
+}
+@keyframes cinemaBump {
+  0% { transform: translateY(22px); }
+  100% { transform: translateY(0); }
+}
+
+/* 电影版2行轻弹幕（绝对不挡点击） */
+.a1-dock {
+  position: absolute !important;
+  left: 10px !important;
+  bottom: 94px !important;
+  z-index: 5 !important;
+  width: 215px !important;
+  display: block !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  pointer-events: none !important;
+}
+.a1-dock .v-char-img,
+.a1-dock .v-reina-podium {
+  display: none !important;
+}
+.a1-dock .v-host-box.live-chat-dock {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+#a1-live-chat-stream.live-chat-stream {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 4px !important;
+  max-height: 60px !important;
+  overflow: hidden !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+#a1-live-chat-stream .chat-msg {
+  background: rgba(8, 10, 12, 0.84) !important;
+  border: none !important;
+  border-left: 2px solid var(--amber) !important;
+  border-radius: 0 !important;
+  padding: 2px 8px !important;
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  color: var(--bone) !important;
+  max-width: 100% !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+#a1-live-chat-stream .chat-msg .chat-badge {
+  background: transparent !important;
+  color: var(--amber) !important;
+  padding: 0 4px 0 0 !important;
+  font-weight: 800 !important;
+}
+
+/* 底部电影操作栏（左侧奖池柱状条 + 右侧扫描/雷达/换门） */
+.cinema-dock {
+  position: relative;
+  z-index: 6;
+  margin: 0 -12px;
+  height: 86px;
+  padding: 10px 12px 12px;
+  display: grid;
+  grid-template-columns: 1fr repeat(3, 58px);
+  gap: 7px;
+  background: var(--ink);
+  border-top: 1px solid var(--line);
+  flex: 0 0 auto;
+}
+.cinema-dock.final-mode {
+  grid-template-columns: 1fr 1fr;
+}
+.cinema-pool-btn {
+  background: var(--panel-hi);
+  padding: 7px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  clip-path: var(--cut);
+  border: 0;
+  color: var(--bone);
+  text-align: left;
+  cursor: pointer;
+}
+.cinema-pool-top {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  font-size: 12px;
+  color: var(--mute);
+}
+.cinema-pool-top b {
+  margin-left: auto;
+  font: 700 22px/1 var(--num);
+  color: var(--bone);
+}
+.cinema-pool-bars {
+  width: 100%;
+  height: 22px;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+}
+.cinema-pool-bars i {
+  flex: 1;
+  height: var(--h);
+  background: #8d989f;
+}
+.cinema-pool-bars i.hi {
+  background: var(--red);
+}
+.cinema-pool-bars i.gone {
+  height: 2px;
+  background: #475058;
+}
+.cinema-tool-btn {
+  position: relative;
+  background: var(--panel-hi);
+  color: var(--bone);
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cinema-tool-btn .ct-ico {
+  font-size: 18px;
+  line-height: 1;
+}
+.cinema-tool-btn i {
+  position: absolute;
+  right: 5px;
+  top: 4px;
+  font: normal 700 13px/1 var(--num);
+  color: var(--amber);
+}
+.cinema-tool-btn.active {
+  background: var(--bone);
+  color: var(--ink);
+}
+.cinema-tool-btn.active i {
+  color: var(--red);
+}
+.cinema-tool-btn:disabled {
+  background: #171c20;
+  color: #69747c;
+  cursor: default;
+}
+.cinema-tool-btn:disabled i {
+  color: #69747c;
+}
+
+/* 电影切角按钮 */
+.cinema-cta {
+  min-height: 58px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.25;
+  clip-path: var(--cut);
+  border: 0;
+  cursor: pointer;
+  transition: filter 0.1s, transform 0.1s;
+}
+.cinema-cta small {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+.cinema-cta.bone {
+  background: var(--bone);
+  color: var(--ink);
+}
+.cinema-cta.red {
+  background: var(--red);
+  color: #fff;
+}
+.cinema-cta:active:not(:disabled) {
+  filter: brightness(0.84);
+  transform: scale(0.98);
+}
+
+/* ==========================================================================
+   3. 全屏钢门特写揭晓 (#reveal-overlay)
+   ========================================================================== */
+#reveal-overlay.overlay {
+  padding: 0 !important;
+  background: #000 !important;
+  z-index: 60 !important;
+}
+#reveal-card.reveal-card {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #111 url('./assets/cinema/bay.jpg') 50% 0 / cover no-repeat !important;
+  overflow: hidden !important;
+  display: block !important;
+  box-shadow: none !important;
+}
+.cinema-big-shutter {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: url('./assets/cinema/shutter.jpg') 50% 0 / 160% 55% repeat-y;
+  transition: transform 0.95s cubic-bezier(0.6, 0, 0.2, 1);
+}
+#reveal-card.shutter-up .cinema-big-shutter {
+  transform: translateY(-93%);
+}
+#reveal-card.is-mega.shutter-up {
+  animation: cinemaShake 0.35s 0.75s;
+}
+@keyframes cinemaShake {
+  25% { transform: translateX(-7px); }
+  50% { transform: translateX(7px); }
+  75% { transform: translateX(-4px); }
+}
+#reveal-case-label.reveal-case-tag {
+  position: absolute !important;
+  z-index: 4 !important;
+  left: 18px !important;
+  top: 44px !important;
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+  font: 700 54px/1 var(--num) !important;
+  color: var(--bone) !important;
+  text-shadow: 0 3px 10px #000 !important;
+}
+.cinema-hole-readout {
+  position: absolute;
+  z-index: 2;
+  inset: 135px 16px auto;
+  text-align: center;
+  text-shadow: 0 4px 16px #000;
+}
+.cinema-hole-val {
+  display: block;
+  font: 700 72px/1 var(--num);
+  font-variant-numeric: tabular-nums;
+  color: var(--bone);
+}
+#reveal-card.is-mega .cinema-hole-val {
+  color: var(--red-l);
+}
+.cinema-hole-sub {
+  display: block;
+  margin-top: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--bone);
+}
+#reveal-card .reveal-verdict-chip,
+#reveal-card .slot-vault-mount,
+#reveal-card .reveal-reina-line {
+  display: none !important;
+}
+#reveal-card .reveal-reina-img {
+  position: absolute !important;
+  z-index: 4 !important;
+  left: -14px !important;
+  bottom: 12px !important;
+  height: 410px !important;
+  width: auto !important;
+  max-width: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  filter: drop-shadow(0 0 18px #000) !important;
+  pointer-events: none;
+}
+.cinema-reveal-fist {
+  position: absolute;
+  z-index: 4;
+  right: -6px;
+  bottom: 72px;
+  width: 145px;
+  filter: drop-shadow(0 0 12px #000);
+  pointer-events: none;
+}
+.cinema-reveal-footer {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 88px;
+  padding: 14px 16px;
+  background: var(--ink);
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+}
+#btn-reveal-continue {
+  width: 100% !important;
+  min-height: 56px !important;
+  background: var(--bone) !important;
+  color: var(--ink) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: var(--cut) !important;
+  font-size: 19px !important;
+  font-weight: 800 !important;
+  box-shadow: none !important;
+}
+#reveal-shatter-msg.reveal-shatter-msg {
+  position: absolute !important;
+  z-index: 4 !important;
+  left: 16px !important;
+  right: 16px !important;
+  top: 256px !important;
+  background: rgba(217, 34, 42, 0.9) !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 6px 10px !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  text-align: center !important;
+}
+
+/* ==========================================================================
+   4. 一菲来电分屏报价 (#banker-overlay)
+   ========================================================================== */
+#banker-overlay.overlay {
+  padding: 0 !important;
+  background: var(--ink) !important;
+  z-index: 65 !important;
+}
+#banker-duel-card.banker-card {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--ink) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+.cinema-call-hero {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 240px;
+  overflow: hidden;
+  background: #080a0c;
+}
+.cinema-call-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 10%;
+  display: block;
+}
+.cinema-call-tag {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 6px 12px;
+  background: var(--red);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+.cinema-call-panel {
+  flex: 0 0 auto;
+  background: var(--ink);
+  border-top: 2px solid var(--red);
+  padding: 12px 16px 16px;
+  text-align: center;
+}
+.cinema-ring-panel {
+  padding: 26px 16px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.cinema-ring-panel h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--bone);
+}
+#yifei-quote-text {
+  margin: 0 0 2px !important;
+  font-size: 14px !important;
+  color: var(--mute) !important;
+  font-weight: 700 !important;
+}
+#banker-offer-amount {
+  display: block !important;
+  font: 700 54px/1.05 var(--num) !important;
+  font-variant-numeric: tabular-nums !important;
+  color: var(--bone) !important;
+  text-shadow: none !important;
+  margin: 2px 0 !important;
+}
+.cinema-worth-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 4px 0 10px;
+  font-size: 12px;
+  color: var(--mute);
+}
+.cinema-worth-bars {
+  display: flex;
+  gap: 3px;
+}
+.cinema-worth-bars i {
+  width: 24px;
+  height: 4px;
+  background: #3d464e;
+}
+.cinema-worth-bars i.on {
+  background: var(--bone);
+}
+.cinema-call-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.cinema-call-actions .glass-button-station {
+  width: 100% !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+}
+#glass-cover.glass-cover {
+  display: none !important;
+}
+#btn-deal.deal-console-btn {
+  width: 100% !important;
+  min-height: 56px !important;
+  background: var(--bone) !important;
+  color: var(--ink) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: var(--cut) !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+}
+#btn-deal .btn-main-text {
+  color: var(--ink) !important;
+  font-size: 19px !important;
+  font-weight: 900 !important;
+}
+#btn-deal .btn-sub-text {
+  color: #363e45 !important;
+  font-size: 12px !important;
+}
+#btn-no-deal.nodeal-console-btn {
+  width: 100% !important;
+  min-height: 56px !important;
+  background: var(--red) !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: var(--cut) !important;
+  box-shadow: none !important;
+}
+#btn-no-deal .btn-main-text {
+  color: #fff !important;
+  font-size: 19px !important;
+  font-weight: 900 !important;
+}
+#btn-no-deal .btn-sub-text {
+  color: rgba(255, 255, 255, 0.85) !important;
+  font-size: 12px !important;
+}
+.cinema-haggle-row {
+  display: grid;
+  grid-template-columns: auto repeat(3, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--mute);
+}
+.cinema-haggle-chip {
+  height: 38px;
+  background: var(--panel-hi);
+  color: var(--bone);
+  border: 1px solid var(--line);
+  font: 700 15px/1 var(--num);
+  cursor: pointer;
+}
+.cinema-haggle-chip:active:not(:disabled) {
+  background: #3a444d;
+}
+.cinema-haggle-chip:disabled {
+  background: #171c20;
+  color: #626c75;
+  cursor: default;
+}
+.cinema-vow-chip {
+  height: 38px;
+  padding: 0 9px;
+  background: var(--panel-hi);
+  color: var(--amber);
+  border: 1px solid rgba(242, 200, 121, 0.5);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.cinema-vow-chip.armed {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+
+/* ==========================================================================
+   5. 封面、流派三选一、过渡结算、第二幕港口与终局统一电影版风格
+   ========================================================================== */
+#intro-overlay.overlay.intro-overlay,
+#intro-overlay.intro-overlay {
+  z-index: 95 !important;
+  background: linear-gradient(180deg, rgba(8, 10, 12, 0.25) 0%, rgba(13, 16, 19, 0.88) 64%, #0d1013 100%),
+    url('./assets/cinema/call_cinematic.jpg') 50% 8% / cover no-repeat !important;
+}
+#intro-overlay .intro-splash-shell {
+  background: transparent !important;
+}
+.intro-splash-shell {
+  padding: 18px 18px 24px !important;
+}
+.intro-ver-pill {
+  background: rgba(13, 16, 19, 0.85) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  color: var(--bone) !important;
+}
+.cinema-cover-title {
+  margin: 0 0 6px;
+  font-size: 46px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--bone);
+  text-shadow: 0 4px 18px #000;
+  line-height: 1.05;
+}
+.cinema-cover-sub {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: var(--amber);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.cinema-replay-strip {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 6px 10px;
+  background: rgba(21, 25, 29, 0.9);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--mute);
+}
+.cinema-replay-strip strong {
+  color: var(--bone);
+  font-family: var(--num);
+}
+#btn-start-game {
+  background: var(--red) !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: var(--cut) !important;
+  font-size: 20px !important;
+  font-weight: 900 !important;
+  min-height: 58px !important;
+  box-shadow: none !important;
+}
+.mode-radio {
+  background: rgba(21, 25, 29, 0.9) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  color: var(--mute) !important;
+}
+.mode-radio.active {
+  background: var(--bone) !important;
+  border-color: var(--bone) !important;
+  color: var(--ink) !important;
+}
+
+/* 通用弹窗（流派、遗物、过渡结算、规则、第二幕弹窗、结局）统一石墨+骨白+红边 */
+.v-modal,
+.ornate-modal {
+  background: var(--panel) !important;
+  border: 1px solid var(--line) !important;
+  border-top: 3px solid var(--red) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.85) !important;
+  color: var(--bone) !important;
+}
+.gold-btn {
+  background: var(--red) !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: var(--cut) !important;
+  box-shadow: none !important;
+  font-weight: 800 !important;
+}
+.ghost-btn,
+.emerald-btn {
+  background: var(--panel-hi) !important;
+  color: var(--bone) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-weight: 700 !important;
+}
+.rogue-choice-card {
+  background: var(--panel-hi) !important;
+  border: 1px solid var(--line) !important;
+  border-left: 4px solid var(--red) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.rogue-choice-card:hover {
+  border-color: var(--bone) !important;
+  background: #2c353d !important;
+}
+.cinema-ending-hook {
+  margin: 8px 0 10px;
+  padding: 8px 10px;
+  background: rgba(217, 34, 42, 0.16);
+  border-left: 3px solid var(--red);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--amber);
+  text-align: left;
+}

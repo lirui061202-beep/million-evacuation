@@ -1,0 +1,652 @@
+/* =========================================================================
+   《百万撤离》 COHESIVE SMARTPHONE LIVESTREAM OVERLAY (手机直播间模式)
+   Preserves the unified dark-studio & port visual identity from styles.css + neopop.css
+   while cleanly framing the screen as a sleek vertical mobile livestream:
+   - Full-bleed key-art cover splash (ZERO white popup box, ZERO text walls)
+   - Translucent dark-glass top LIVE bar + viewer count
+   - Flying upper-stage danmaku (弹幕)
+   - Right-edge floating circular action rail (扫箱/雷达/换箱)
+   - Bottom-left translucent live viewer comment stream (评论流)
+   ========================================================================= */
+
+/* --- 1. SLEEK SMARTPHONE BEZEL SHELL (COHESIVE DARK GLASS) --- */
+#portrait-shell {
+  border-radius: 26px !important;
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(255, 255, 255, 0.14) !important;
+  overflow: hidden !important;
+}
+
+#app {
+  padding: 6px 7px 6px !important;
+  gap: 4px !important;
+}
+
+/* --- 2. TOP PHONE LIVESTREAM HUD (TRANSLUCENT DARK GLASS) --- */
+.v-hud {
+  background: rgba(10, 14, 24, 0.72) !important;
+  background-image: none !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35) !important;
+  padding: 5px 8px 6px !important;
+  gap: 4px !important;
+  z-index: 25;
+}
+
+.v-logo {
+  height: 22px !important;
+  transform: none !important;
+}
+
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 45, 85, 0.22);
+  border: 1px solid rgba(255, 45, 85, 0.65);
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff2d55;
+  box-shadow: 0 0 6px #ff2d55;
+  animation: liveDotPulse 1s ease-in-out infinite;
+}
+
+@keyframes liveDotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.75); }
+}
+
+.act-pill {
+  border-radius: 999px !important;
+  transform: none !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #ffe66d !important;
+  font-size: 9.5px !important;
+  font-weight: 800 !important;
+  padding: 1px 7px !important;
+  box-shadow: none !important;
+}
+
+.v-mini-btn,
+.v-icon-btn {
+  transform: none !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: #f1f5f9 !important;
+  box-shadow: none !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  padding: 2px 7px !important;
+  min-height: 22px !important;
+}
+
+.v-mini-btn.danger,
+#btn-restart.v-mini-btn {
+  background: rgba(255, 45, 85, 0.22) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 45, 85, 0.52) !important;
+  color: #ff9db0 !important;
+  box-shadow: none !important;
+}
+
+.v-million-bar {
+  gap: 2px !important;
+}
+
+.million-meta {
+  font-size: 9.5px !important;
+  color: rgba(241, 245, 249, 0.85) !important;
+}
+
+#hud-wealth-val {
+  color: #ffe66d !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+.tier-preview-chip {
+  transform: none !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: #e2e8f0 !important;
+  font-size: 9px !important;
+  padding: 1px 6px !important;
+}
+
+.million-track {
+  height: 5px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: none !important;
+}
+
+.million-fill {
+  border-radius: 999px !important;
+  background: linear-gradient(90deg, #ff2d55, #ffd60a) !important;
+}
+
+.million-goal-mark {
+  display: none !important;
+}
+
+/* --- 3. DE-CLUTTERED COMPACT TELEMETRY (NO STACKED HEAVY BARS!) --- */
+.a1-status-strip {
+  background: rgba(10, 14, 24, 0.56) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 999px !important;
+  padding: 2px 8px !important;
+  gap: 6px !important;
+  justify-content: space-between !important;
+  margin: 0 !important;
+}
+
+.round-tag,
+.ev-tag,
+.pressure-tag,
+.peak-tag {
+  transform: none !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  font-size: 9.5px !important;
+  padding: 0 3px !important;
+}
+
+.round-tag { color: #ffd60a !important; font-weight: 800 !important; }
+.ev-tag { color: rgba(241, 245, 249, 0.88) !important; }
+.pressure-tag { color: #ff6b81 !important; font-weight: 800 !important; }
+
+/* Slim translucent floating prompt chip instead of big opaque banner */
+.v-prompt-banner {
+  transform: none !important;
+  border-radius: 999px !important;
+  background: rgba(10, 14, 24, 0.52) !important;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 214, 10, 0.35) !important;
+  color: #f8fafc !important;
+  box-shadow: none !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  padding: 2px 10px !important;
+  margin: 0 auto !important;
+  max-width: 92%;
+}
+
+.v-prompt-banner .hl-gold {
+  color: #ffd60a !important;
+  text-decoration: none !important;
+}
+
+/* Whisper-thin translucent roguelike badge row */
+.a1-rogue-strip {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 2px !important;
+  gap: 4px !important;
+  justify-content: center !important;
+  margin: 0 !important;
+}
+
+.rogue-chip {
+  transform: none !important;
+  border-radius: 999px !important;
+  padding: 1px 7px !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  background: rgba(10, 14, 24, 0.58) !important;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: none !important;
+  color: #e2e8f0 !important;
+}
+
+.rogue-chip.mult.boosted { color: #ffd60a !important; border-color: rgba(255, 214, 10, 0.45) !important; }
+.rogue-chip.vault.has-cash { color: #5eead4 !important; border-color: rgba(94, 234, 212, 0.45) !important; }
+.rogue-chip.fever.on-fire { color: #ffd60a !important; }
+.rogue-chip.fever.tilt-red { color: #ff6b81 !important; }
+
+/* --- 4. RIGHT-EDGE FLOATING CIRCULAR PHONE-LIVE ACTION RAIL --- */
+.a1-stage-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.a1-arena {
+  flex: 1;
+  min-height: 0;
+  padding-right: 46px;
+}
+
+.a1-arena .v-ladder {
+  width: 58px !important;
+}
+
+.a1-gadget-bar.floating-rail {
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 18;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center;
+  gap: 16px !important;
+  width: 40px;
+  margin: 0 !important;
+}
+
+.a1-gadget-bar.floating-rail .gadget-btn {
+  position: relative;
+  width: 38px !important;
+  height: 38px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  clip-path: none !important;
+  background: rgba(12, 16, 28, 0.72) !important;
+  background-image: none !important;
+  backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42) !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  filter: none !important;
+  font-style: normal !important;
+}
+
+.a1-gadget-bar.floating-rail .gadget-btn .g-ico {
+  width: 22px !important;
+  height: 22px !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+.a1-gadget-bar.floating-rail .gadget-btn .g-ico .ui-ico {
+  width: 20px !important;
+  height: 20px !important;
+}
+
+.a1-gadget-bar.floating-rail .gadget-btn .g-name {
+  position: absolute;
+  bottom: -13px;
+  font-size: 8.5px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  white-space: nowrap;
+}
+
+.a1-gadget-bar.floating-rail .gadget-btn .g-cnt {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ff2d55 !important;
+  color: #fff !important;
+  border: 1.5px solid rgba(12, 16, 28, 0.9);
+  font-size: 9px !important;
+  padding: 0 3px !important;
+}
+
+.a1-gadget-bar.floating-rail .gadget-btn.armed {
+  border-color: #ffd60a !important;
+  box-shadow: 0 0 14px rgba(255, 214, 10, 0.7) !important;
+  transform: scale(1.08);
+}
+
+/* --- 5. FLYING PHONE LIVESTREAM DANMAKU (弹幕层) --- */
+#live-danmaku-layer {
+  position: absolute;
+  top: 122px;
+  left: 0;
+  right: 0;
+  height: 96px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 65;
+}
+
+.danmaku-bullet {
+  position: absolute;
+  left: 104%;
+  white-space: nowrap;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(10, 14, 24, 0.56);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+  animation: danmakuFly linear forwards;
+}
+
+.danmaku-bullet.dm-provoke {
+  background: rgba(255, 45, 85, 0.78);
+  border-color: rgba(255, 160, 180, 0.5);
+  color: #fff;
+}
+
+.danmaku-bullet.dm-shake {
+  background: rgba(14, 165, 233, 0.76);
+  border-color: rgba(186, 230, 253, 0.45);
+  color: #fff;
+}
+
+.danmaku-bullet.dm-gold {
+  background: rgba(234, 179, 8, 0.82);
+  border-color: rgba(254, 240, 138, 0.55);
+  color: #111827;
+  text-shadow: none;
+}
+
+@keyframes danmakuFly {
+  from { transform: translateX(0); }
+  to { transform: translateX(-780px); }
+}
+
+/* --- 6. BOTTOM-LEFT TRANSLUCENT LIVE VIEWER COMMENT STREAM (手机直播评论区) --- */
+.a1-dock {
+  height: 112px !important;
+  grid-template-columns: 1.55fr 0.72fr !important;
+  gap: 6px !important;
+  margin-top: 2px !important;
+  position: relative;
+  z-index: 22;
+}
+
+.v-host-box.live-chat-dock,
+.port-host-footer.live-chat-dock {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 2px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-end !important;
+  overflow: hidden !important;
+}
+
+.live-chat-dock .v-char-img.left,
+.port-host-footer.live-chat-dock .port-host-img {
+  display: none !important;
+}
+
+.live-chat-dock .v-dialogue-col,
+.port-host-footer.live-chat-dock .port-host-text-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.live-chat-stream {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  max-height: 104px;
+  overflow: hidden;
+  mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 100%);
+}
+
+.lc-msg {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  max-width: 100%;
+  padding: 4px 8px;
+  border-radius: 10px;
+  background: rgba(10, 14, 24, 0.66);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 10px;
+  line-height: 1.32;
+  font-weight: 600;
+  color: rgba(248, 250, 252, 0.94);
+  animation: lcSlideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lc-msg.lc-provoke {
+  background: rgba(127, 29, 29, 0.78);
+  border-color: rgba(255, 45, 85, 0.5);
+}
+
+.lc-msg.lc-shake {
+  background: rgba(12, 74, 110, 0.76);
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.lc-msg.lc-host {
+  background: rgba(15, 23, 42, 0.78);
+  border-left: 3px solid #ffd60a;
+}
+
+.lc-msg.lc-rogue {
+  background: rgba(30, 41, 59, 0.8);
+  border-left: 3px solid #34d399;
+}
+
+.lc-msg.lc-rival {
+  background: rgba(69, 10, 10, 0.78);
+  border-left: 3px solid #fb923c;
+}
+
+.lc-badge {
+  flex-shrink: 0;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 8.5px;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffe66d;
+}
+
+.lc-msg.lc-provoke .lc-badge { background: #ff2d55; color: #fff; }
+.lc-msg.lc-host .lc-badge { background: #ffd60a; color: #111827; }
+.lc-msg.lc-rogue .lc-badge { background: #34d399; color: #052e16; }
+
+@keyframes lcSlideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#host-dialogue-text.sr-sync,
+#port-host-line.sr-sync,
+#port-heckle-box {
+  display: none !important;
+}
+
+/* Keep bottom-right Reina card neatly clipped so it NEVER overlaps $100万! */
+.v-reina-podium {
+  overflow: hidden !important;
+  border-radius: 14px !important;
+  background: rgba(10, 14, 24, 0.74) !important;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 214, 10, 0.35) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45) !important;
+  padding-top: 4px !important;
+}
+
+.v-reina-podium .v-char-img.right,
+.v-reina-podium .v-char-img.reina {
+  top: 4px !important;
+  bottom: auto !important;
+  height: 82px !important;
+  max-height: 82px !important;
+  width: auto !important;
+  margin-top: 0 !important;
+  object-fit: contain !important;
+  object-position: top center !important;
+  transform: none !important;
+}
+
+/* --- 7. FULL-BLEED AAA LOGIN / COVER SCREEN (零白框 · 零文字堆砌) --- */
+#intro-overlay.intro-overlay {
+  padding: 0 !important;
+  background: #070a12 !important;
+}
+
+.intro-splash-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 14px 18px 24px;
+  background:
+    linear-gradient(180deg, rgba(8, 12, 22, 0.22) 0%, rgba(8, 12, 22, 0) 24%, rgba(8, 12, 22, 0) 58%, rgba(8, 12, 22, 0.48) 76%, rgba(8, 12, 22, 0.86) 100%),
+    url('./assets/engine_pack/ananta_title_cover_keyart.png') center top / cover no-repeat;
+}
+
+.intro-splash-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.intro-ver-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(10, 14, 24, 0.62);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.intro-splash-spacer {
+  flex: 1;
+}
+
+.intro-splash-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.intro-splash-bottom .intro-logo-img {
+  width: 82%;
+  max-width: 310px;
+  height: auto;
+  margin: 0 !important;
+  filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.55));
+}
+
+.intro-splash-bottom .intro-mode-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  width: 100%;
+  max-width: 280px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(10, 14, 24, 0.68);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  margin: 0 !important;
+}
+
+.intro-splash-bottom .mode-radio {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 7px 10px !important;
+  border-radius: 999px !important;
+  transform: none !important;
+  clip-path: none !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: rgba(241, 245, 249, 0.72) !important;
+  cursor: pointer;
+}
+
+.intro-splash-bottom .mode-radio strong {
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  color: inherit !important;
+  font-style: normal !important;
+}
+
+.intro-splash-bottom .mode-radio.active {
+  background: #ffffff !important;
+  color: #111827 !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25) !important;
+}
+
+.intro-start-btn {
+  width: 100%;
+  max-width: 280px;
+  padding: 13px 20px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(90deg, #ff2d55 0%, #ff5e3a 100%);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(255, 45, 85, 0.45);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.intro-start-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 32px rgba(255, 45, 85, 0.6);
+}
+
+.intro-start-btn:active {
+  transform: scale(0.98);
+}
+
+/* --- 8. ACT 2 CLEAN LIVE PROFIT BANNER --- */
+.unbox-prompt {
+  display: none !important;
+}
+
+.unbox-prompt.tool-armed {
+  display: block !important;
+  transform: none !important;
+  border-radius: 999px !important;
+  font-size: 10.5px !important;
+  padding: 3px 10px !important;
+}

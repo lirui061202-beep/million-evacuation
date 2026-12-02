@@ -1,0 +1,18 @@
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.tmp.*
+node_modules/
+
+# Unused legacy / mockup / proposal assets (keep repo fast & lightweight)
+assets/mockups/
+assets/cinema/
+assets/video/
+assets/*.previous.png
+assets/engine_pack/*
+!assets/engine_pack/ananta_title_cover_keyart.png
+!assets/engine_pack/sprites/
+assets/engine_pack/sprites/*
+!assets/engine_pack/sprites/ananta_os/
+assets/engine_pack/sprites/ananta_os/*
+!assets/engine_pack/sprites/ananta_os/ananta_logo_title.png

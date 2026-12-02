@@ -1,0 +1,519 @@
+/* ==========================================================================
+   《百万撤离》第一幕（经典 26 箱玩法）× 封面 × 结局 · 美式电视直播版统一视觉
+   与第二幕 act2_tv.css 共享同一套色板：
+   藏蓝 #0b1f4d / 深蓝 #06122f / 播报蓝 #1c4db5 / 正红 #d3142b / 纯白 #fff / 记分牌黄 #ffcc33
+   ========================================================================== */
+
+:root {
+  --tv-navy: #0b1f4d;
+  --tv-deep: #06122f;
+  --tv-blue: #1c4db5;
+  --tv-red: #d3142b;
+  --tv-white: #ffffff;
+  --tv-silver: #cbd6e6;
+  --tv-yellow: #ffcc33;
+  --tv-num: 'Bahnschrift', 'DIN Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
+  --tv-font: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif;
+  --tv-slant: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  --tv-right: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+}
+
+body {
+  background: #030a1c !important;
+  color: var(--tv-white) !important;
+  font-family: var(--tv-font) !important;
+}
+
+#outer-ambient {
+  background: radial-gradient(circle at 50% 25%, #123a91 0%, #06122f 55%, #030a1c 100%) !important;
+}
+
+#portrait-shell {
+  background: var(--tv-deep) !important;
+  border: 2px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* 第一幕演播厅：美式电视直播放射条纹舞台 */
+body.act-1 #stage-backdrop {
+  background: repeating-conic-gradient(from 4deg at 50% 34%, #17439f 0 10deg, #0d2c75 10deg 20deg) !important;
+  filter: none !important;
+}
+body.act-1.mood-banker #stage-backdrop {
+  background: repeating-conic-gradient(from 4deg at 50% 34%, #8b0d1f 0 10deg, #0b1f4d 10deg 20deg) !important;
+}
+
+/* 顶部美式电视直播 HUD */
+.v-hud {
+  background: var(--tv-navy) !important;
+  border-bottom: 3px solid var(--tv-red) !important;
+  padding: 6px 8px 4px !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45) !important;
+}
+.v-logo {
+  display: none !important;
+}
+.live-pill {
+  background: var(--tv-red) !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 0 !important;
+  clip-path: var(--tv-right);
+  padding: 3px 14px 3px 8px !important;
+  font: italic 800 13px/1 var(--tv-num) !important;
+}
+.live-pill .live-dot {
+  display: none !important;
+}
+.cine-wealth-pill {
+  background: var(--tv-white) !important;
+  color: var(--tv-navy) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  clip-path: var(--tv-slant);
+  padding: 3px 12px !important;
+  font: italic 800 16px/1 var(--tv-num) !important;
+}
+.cine-drawer-btn {
+  background: var(--tv-yellow) !important;
+  color: var(--tv-deep) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  clip-path: var(--tv-slant);
+  padding: 4px 10px !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+}
+.v-icon-btn,
+.v-mini-btn {
+  background: var(--tv-blue) !important;
+  color: #fff !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.55) !important;
+  border-radius: 0 !important;
+  font-weight: 800 !important;
+  box-shadow: none !important;
+}
+.v-mini-btn.danger {
+  background: var(--tv-red) !important;
+  border-color: var(--tv-white) !important;
+}
+
+/* 第一幕关闭横穿屏幕的旧弹幕层，避免遮挡标题、肉鸽条与报价弹窗 */
+body.act-1 #live-danmaku-layer {
+  display: none !important;
+}
+
+/* 常驻 26 档奖金记分牌（低额 1 行蓝色条 + 高额 2 行 7 列超大可读红黄记分牌） */
+#cine-prize-ribbon {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  padding: 4px 6px !important;
+  background: var(--tv-deep) !important;
+  border-bottom: 2px solid var(--tv-white) !important;
+}
+#cine-prize-ribbon .cpr-row.lo-row {
+  display: grid !important;
+  grid-template-columns: repeat(13, minmax(0, 1fr)) !important;
+  gap: 1.5px !important;
+}
+#cine-prize-ribbon .cpr-row.hi-row {
+  display: grid !important;
+  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+  gap: 2px !important;
+}
+#cine-prize-ribbon .cpr-cell {
+  display: block !important;
+  padding: 2px 1px !important;
+  border-radius: 0 !important;
+  font: italic 800 9px/1.25 var(--tv-num) !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  border: none !important;
+}
+#cine-prize-ribbon .cpr-cell.lo {
+  background: var(--tv-blue) !important;
+  color: #fff !important;
+  font-size: 8px !important;
+}
+#cine-prize-ribbon .cpr-cell.hi {
+  background: var(--tv-yellow) !important;
+  color: var(--tv-deep) !important;
+  font-size: 11px !important;
+  padding: 3px 1px !important;
+}
+#cine-prize-ribbon .cpr-cell.mega {
+  background: var(--tv-red) !important;
+  color: #fff !important;
+}
+#cine-prize-ribbon .cpr-cell.gone {
+  background: #132550 !important;
+  color: #5e74a8 !important;
+  text-decoration: line-through !important;
+  opacity: 0.5 !important;
+}
+
+/* 第一幕播报条与肉鸽微条 */
+.a1-status-strip {
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 3px 8px !important;
+  background: var(--tv-navy) !important;
+  border-bottom: 2px solid var(--tv-yellow) !important;
+}
+.a1-status-strip .round-tag {
+  background: var(--tv-red) !important;
+  color: #fff !important;
+  border-radius: 0 !important;
+  clip-path: var(--tv-right);
+  padding: 2px 12px 2px 8px !important;
+  font-style: italic !important;
+  font-weight: 900 !important;
+}
+.a1-status-strip .ev-tag,
+.a1-status-strip .peak-tag,
+.a1-status-strip .pressure-tag {
+  background: var(--tv-blue) !important;
+  color: #fff !important;
+  border-radius: 0 !important;
+  border: none !important;
+  padding: 2px 7px !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+}
+
+#stage-prompt-banner.v-prompt-banner {
+  display: block !important;
+  background: var(--tv-white) !important;
+  color: var(--tv-navy) !important;
+  border: none !important;
+  border-left: 8px solid var(--tv-red) !important;
+  border-bottom: 3px solid var(--tv-blue) !important;
+  border-radius: 0 !important;
+  clip-path: var(--tv-right);
+  padding: 5px 14px !important;
+  margin: 4px 6px 2px !important;
+  font-size: 15px !important;
+  font-style: italic !important;
+  font-weight: 900 !important;
+  text-align: left !important;
+  box-shadow: none !important;
+}
+#stage-prompt-banner .hl-gold {
+  color: var(--tv-red) !important;
+}
+
+#a1-rogue-strip.a1-rogue-strip {
+  display: flex !important;
+  gap: 4px !important;
+  padding: 2px 6px !important;
+  background: transparent !important;
+  border: none !important;
+}
+#a1-rogue-strip .rogue-chip {
+  background: var(--tv-navy) !important;
+  color: var(--tv-white) !important;
+  border: 1.5px solid var(--tv-blue) !important;
+  border-radius: 0 !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  padding: 2px 6px !important;
+}
+#a1-rogue-strip .rogue-chip.build {
+  background: var(--tv-yellow) !important;
+  color: var(--tv-deep) !important;
+  border-color: var(--tv-yellow) !important;
+}
+#a1-rogue-strip .rogue-chip.mult {
+  background: var(--tv-red) !important;
+  color: #fff !important;
+  border-color: var(--tv-red) !important;
+}
+
+/* 26 箱美式电视金属箱阵 */
+#case-tiers .case-slot {
+  background: linear-gradient(180deg, #f4f7fb 0%, #cbd6e6 100%) !important;
+  border: 2px solid var(--tv-white) !important;
+  border-bottom: 4px solid var(--tv-navy) !important;
+  border-radius: 2px !important;
+  box-shadow: 0 4px 8px rgba(3, 10, 28, 0.55) !important;
+  color: var(--tv-navy) !important;
+}
+#case-tiers .case-slot .case-plate {
+  color: var(--tv-navy) !important;
+  font: italic 900 16px/1 var(--tv-num) !important;
+  text-shadow: none !important;
+}
+#case-tiers .case-slot.is-personal {
+  background: linear-gradient(180deg, #d3142b 0%, #9b0b1d 100%) !important;
+  border: 2.5px solid var(--tv-yellow) !important;
+}
+#case-tiers .case-slot.is-personal .case-plate {
+  background: var(--tv-red) !important;
+  color: var(--tv-yellow) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85) !important;
+}
+#case-tiers .case-slot.opened {
+  background: rgba(6, 18, 47, 0.78) !important;
+  border: 1.5px solid #3a5390 !important;
+}
+#case-tiers .case-slot.opened .case-plate {
+  color: var(--tv-silver) !important;
+  font-size: 11px !important;
+}
+#case-tiers .case-slot.opened.was-high .case-plate {
+  color: var(--tv-yellow) !important;
+}
+#case-tiers .case-slot .case-scan-badge.hot {
+  background: var(--tv-red) !important;
+  color: #fff !important;
+}
+#case-tiers .case-slot .case-scan-badge.cold {
+  background: var(--tv-blue) !important;
+  color: #fff !important;
+}
+
+/* 3 道具按钮：美式电视斜切风 */
+#a1-gadget-bar .gadget-btn {
+  background: var(--tv-white) !important;
+  color: var(--tv-navy) !important;
+  border: 2px solid var(--tv-navy) !important;
+  border-radius: 0 !important;
+  clip-path: var(--tv-slant);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45) !important;
+}
+#a1-gadget-bar .gadget-btn.armed {
+  background: var(--tv-yellow) !important;
+  color: var(--tv-deep) !important;
+}
+#a1-gadget-bar .gadget-btn .g-cnt {
+  background: var(--tv-red) !important;
+  color: #fff !important;
+}
+
+/* 底部演播厅直播流 + 玲奈主箱连线 */
+.a1-dock {
+  background: var(--tv-navy) !important;
+  border-top: 3px solid var(--tv-white) !important;
+  padding: 6px 8px !important;
+}
+#a1-live-chat-stream.live-chat-stream {
+  padding-top: 4px !important;
+  gap: 4px !important;
+}
+#a1-live-chat-stream .chat-msg {
+  background: rgba(6, 18, 47, 0.85) !important;
+  border-left: 3px solid var(--tv-yellow) !important;
+  border-radius: 0 !important;
+  color: var(--tv-white) !important;
+}
+.v-reina-podium {
+  background: linear-gradient(180deg, #17439f 0%, #0b1f4d 100%) !important;
+  border: 2.5px solid var(--tv-yellow) !important;
+  border-radius: 0 !important;
+}
+.v-podium-badge {
+  background: var(--tv-red) !important;
+  color: #fff !important;
+  border-radius: 0 !important;
+  font: italic 900 14px/1 var(--tv-num) !important;
+}
+
+/* 第一幕来电报价弹窗：严格居中单卡 + 高对比美式电视白底藏蓝数字 */
+#banker-overlay.overlay:not(.hidden) {
+  display: grid !important;
+  place-items: center !important;
+  background: rgba(3, 10, 28, 0.86) !important;
+  padding: 12px !important;
+}
+#banker-duel-card.banker-duel-card {
+  width: 100% !important;
+  max-width: 374px !important;
+  max-height: 94vh !important;
+  background: var(--tv-navy) !important;
+  border: 3px solid var(--tv-white) !important;
+  border-top: 5px solid var(--tv-red) !important;
+  padding: 10px 12px 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-end !important;
+  gap: 8px !important;
+}
+#banker-duel-card .v-banker-cg-wrap {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  height: 310px !important;
+  flex: 1 1 auto !important;
+  overflow: hidden !important;
+  border: 3px solid var(--tv-white) !important;
+  border-radius: 0 !important;
+  background: repeating-linear-gradient(115deg, #2359c4 0 18px, #17439f 18px 36px) !important;
+}
+#banker-duel-card .v-banker-cg {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: 50% 12% !important;
+}
+#banker-duel-card .v-banker-overlay-head {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: 8px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  padding: 0 8px !important;
+  z-index: 3 !important;
+}
+#banker-duel-card .v-yifei-quote {
+  background: var(--tv-white) !important;
+  color: var(--tv-navy) !important;
+  border-left: 6px solid var(--tv-red) !important;
+  border-radius: 0 !important;
+  font-weight: 800 !important;
+  text-shadow: none !important;
+}
+#banker-duel-card .banker-offer-amount {
+  background: var(--tv-white) !important;
+  color: var(--tv-navy) !important;
+  -webkit-text-fill-color: var(--tv-navy) !important;
+  background-image: none !important;
+  border-top: 4px solid var(--tv-yellow) !important;
+  border-bottom: 4px solid var(--tv-yellow) !important;
+  padding: 6px 10px !important;
+  font: italic 900 48px/1.08 var(--tv-num) !important;
+  text-shadow: none !important;
+}
+#banker-duel-card .offer-tools-row .gambler-vow-btn,
+#banker-duel-card .offer-tools-row .emerald-outline-btn {
+  background: var(--tv-blue) !important;
+  color: #fff !important;
+  border: 2px solid var(--tv-white) !important;
+  border-radius: 0 !important;
+  clip-path: var(--tv-slant);
+  font-weight: 800 !important;
+}
+
+/* 封面：美式电视直播首屏 */
+#intro-overlay.overlay.intro-overlay {
+  z-index: 95 !important;
+  background: linear-gradient(180deg, rgba(6, 18, 47, 0.25) 0%, rgba(11, 31, 77, 0.92) 66%, #06122f 100%),
+    url('./assets/act2_tv/bg_port.jpg') 50% 0 / cover no-repeat !important;
+}
+.intro-ver-pill {
+  background: var(--tv-yellow) !important;
+  color: var(--tv-deep) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  clip-path: var(--tv-slant);
+  font-weight: 900 !important;
+}
+.intro-mode-row .mode-radio {
+  background: var(--tv-navy) !important;
+  border: 2px solid var(--tv-white) !important;
+  border-radius: 0 !important;
+  clip-path: var(--tv-slant);
+  color: var(--tv-silver) !important;
+}
+.intro-mode-row .mode-radio.active {
+  background: var(--tv-yellow) !important;
+  border-color: var(--tv-yellow) !important;
+  color: var(--tv-deep) !important;
+}
+#btn-start-show {
+  background: var(--tv-red) !important;
+  color: #fff !important;
+  border: 3px solid var(--tv-white) !important;
+  border-radius: 0 !important;
+  clip-path: var(--tv-slant);
+  font-size: 22px !important;
+  font-style: italic !important;
+  font-weight: 900 !important;
+  box-shadow: 0 8px 24px rgba(211, 20, 43, 0.55) !important;
+}
+
+/* 通用弹窗（开箱、一菲报价、最终换箱、肉鸽三选一、桥接结算、20档结局）：全美式电视风 */
+.v-modal,
+.ornate-modal {
+  background: var(--tv-navy) !important;
+  border: 3px solid var(--tv-white) !important;
+  border-top: 6px solid var(--tv-red) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 18px 50px rgba(3, 10, 28, 0.9) !important;
+  color: var(--tv-white) !important;
+}
+.banker-offer-amount {
+  background: var(--tv-white) !important;
+  color: var(--tv-navy) !important;
+  border-top: 4px solid var(--tv-yellow) !important;
+  border-bottom: 4px solid var(--tv-yellow) !important;
+  padding: 6px 12px !important;
+  font: italic 900 44px/1.1 var(--tv-num) !important;
+  text-shadow: none !important;
+}
+.deal-console-btn {
+  background: var(--tv-yellow) !important;
+  color: var(--tv-deep) !important;
+  border: 2px solid var(--tv-white) !important;
+  border-radius: 0 !important;
+  clip-path: var(--tv-slant);
+}
+.deal-console-btn .btn-main-text,
+.deal-console-btn .btn-sub-text {
+  color: var(--tv-deep) !important;
+}
+.nodeal-console-btn {
+  background: var(--tv-red) !important;
+  color: #fff !important;
+  border: 2px solid var(--tv-white) !important;
+  border-radius: 0 !important;
+  clip-path: var(--tv-slant);
+}
+.gold-btn {
+  background: var(--tv-yellow) !important;
+  color: var(--tv-deep) !important;
+  border: 2px solid var(--tv-white) !important;
+  border-radius: 0 !important;
+  clip-path: var(--tv-slant);
+  font-style: italic !important;
+  font-weight: 900 !important;
+  box-shadow: none !important;
+}
+.crimson-btn {
+  background: var(--tv-red) !important;
+  color: #fff !important;
+  border: 2px solid var(--tv-white) !important;
+  border-radius: 0 !important;
+  clip-path: var(--tv-slant);
+  font-style: italic !important;
+  font-weight: 900 !important;
+}
+.ghost-btn,
+.emerald-btn,
+.emerald-outline-btn {
+  background: var(--tv-blue) !important;
+  color: #fff !important;
+  border: 2px solid var(--tv-white) !important;
+  border-radius: 0 !important;
+  clip-path: var(--tv-slant);
+  font-weight: 800 !important;
+}
+.rogue-choice-card {
+  background: var(--tv-white) !important;
+  color: var(--tv-navy) !important;
+  border: none !important;
+  border-left: 6px solid var(--tv-red) !important;
+  border-bottom: 4px solid var(--tv-yellow) !important;
+  border-radius: 0 !important;
+}
+.rogue-choice-card h3,
+.rogue-choice-card strong {
+  color: var(--tv-navy) !important;
+}
+.rogue-choice-card p {
+  color: #243b6b !important;
+}

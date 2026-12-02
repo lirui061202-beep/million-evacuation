@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>百万撤离 · 猜箱 × 集装箱连环博弈</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./neopop.css" />
+  <link rel="stylesheet" href="./cinematic.css" />
+  <link rel="stylesheet" href="./act1_tv.css" />
+  <link rel="stylesheet" href="./act1_tv_stage.css" />
+  <link rel="stylesheet" href="./act2_tv.css" />
+  <link rel="stylesheet" href="./ending_tv.css" />
+</head>
+<body class="act-1">
+  <!-- Ambient outer theater backdrop (visible on wide desktop around 9:16 portrait frame) -->
+  <div id="outer-ambient"></div>
+
+  <!-- 9:16 VERTICAL PORTRAIT GAME SHELL -->
+  <div id="portrait-shell">
+    <div id="stage-backdrop"></div>
+    <canvas id="stage-fx"></canvas>
+    <div id="live-danmaku-layer" aria-hidden="true"></div>
+    <div id="prize-drawer-backdrop" aria-hidden="true"></div>
+
+    <div id="app">
+      <!-- ==================== TOP VERTICAL HUD ==================== -->
+      <header class="v-hud">
+        <div class="v-hud-row1">
+          <div class="v-brand">
+            <img src="./assets/engine_pack/sprites/ananta_os/ananta_logo_title.png" alt="百万撤离" class="v-logo" />
+            <span class="live-pill"><i class="live-dot"></i>ON AIR <b id="live-viewer-cnt" class="hidden">14.2万</b></span>
+            <strong id="cine-wealth-val" class="cine-wealth-pill">$69,689</strong>
+            <button id="btn-prize-drawer" type="button" class="cine-drawer-btn">奖金表</button>
+            <span id="hud-act-pill" class="act-pill">演播厅</span>
+          </div>
+          <div class="v-actions">
+            <button id="btn-audio" class="v-icon-btn" title="静音/开启声音"><img class="ui-ico solo" src="./assets/icons/ico_sound.png" alt="声音" /></button>
+            <button id="btn-mode" class="v-mini-btn" title="切换模式">高压</button>
+            <button id="btn-rules" class="v-mini-btn">规则</button>
+            <button id="btn-restart" class="v-mini-btn danger">重开</button>
+          </div>
+        </div>
+
+        <!-- Million Evacuation Progress Bar (Always visible!) -->
+        <div class="v-million-bar">
+          <div class="million-meta">
+            <span id="hud-wealth-label">稳妥预期 <strong id="hud-wealth-val">$69,689</strong></span>
+            <span id="hud-tier-preview" class="tier-preview-chip">暂列 第8/20档</span>
+          </div>
+          <div class="million-track">
+            <div id="hud-million-fill" class="million-fill" style="width: 7%"></div>
+            <span class="million-goal-mark">目标 $1,000,000</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Always-visible unobtrusive remaining-prizes micro-ribbon (Scheme C) -->
+      <div id="cine-prize-ribbon" class="cine-prize-ribbon" aria-label="剩余高额奖金概览"></div>
+
+      <!-- =========================================================
+           ACT 1 VIEW: 竖屏演播厅猜箱 (Deal or No Deal)
+           ========================================================= -->
+      <section id="act1-view" class="act-view">
+        <!-- Compact Status Banner -->
+        <div class="a1-status-strip">
+          <span id="hud-round-text" class="round-tag">选幸运主箱</span>
+          <span id="stage-ev-pill" class="ev-tag">均值 $131,478</span>
+          <span id="hud-peak-anchor" class="peak-tag hidden">曾拒 <strong id="hud-peak-val">$0</strong></span>
+          <span id="hud-pressure-pill" class="pressure-tag">压力 <b id="hud-pressure-val">8%</b></span>
+        </div>
+
+        <div id="stage-prompt-banner" class="v-prompt-banner">
+          点击选出 <span class="hl-gold">1 个幸运主箱</span> 交由玲奈保管！
+        </div>
+
+        <!-- Act 1 Roguelike Build / Multiplier / Side-Vault / Fever Telemetry Strip -->
+        <div id="a1-rogue-strip" class="a1-rogue-strip">
+          <span id="rogue-build-chip" class="rogue-chip build">流派：未选</span>
+          <span id="rogue-mult-chip" class="rogue-chip mult">倍率 ×1.00</span>
+          <span id="rogue-vault-chip" class="rogue-chip vault">保底 $0</span>
+          <span id="rogue-fever-chip" class="rogue-chip fever">冷静</span>
+          <span id="rogue-relic-chip" class="rogue-chip relics" title="已获肉鸽遗物">遗物 ×0</span>
+        </div>
+
+        <!-- Act 1 Full-Bleed Camera Stage + Floating Right-Edge TikTok/GTA6 Action Rail -->
+        <div class="a1-stage-wrap">
+          <div id="a1-gadget-bar" class="a1-gadget-bar floating-rail">
+            <button id="btn-gadget-scan" class="gadget-btn" data-gadget="scan" title="扫描任意未开箱，辨别冷(<$1000)或热(>=$1000)（拒第3/6轮报价可充能）">
+              <span class="g-ico"><img class="ui-ico solo" src="./assets/icons/ico_scan.png" alt="" /></span>
+              <span class="g-name">扫箱</span>
+              <b id="gadget-scan-cnt" class="g-cnt">1</b>
+            </button>
+            <button id="btn-gadget-radar" class="gadget-btn" data-gadget="radar" title="扫描整排箱子，显示该排藏有几个$1万+高额箱">
+              <span class="g-ico"><img class="ui-ico solo" src="./assets/icons/ico_radar.png" alt="" /></span>
+              <span class="g-name">雷达</span>
+              <b id="gadget-radar-cnt" class="g-cnt">1</b>
+            </button>
+            <button id="btn-gadget-swap" class="gadget-btn" data-gadget="swap" title="暗中将你的主箱与台上任意未开箱调包">
+              <span class="g-ico"><img class="ui-ico solo" src="./assets/icons/ico_swap.png" alt="" /></span>
+              <span class="g-name">换箱</span>
+              <b id="gadget-swap-cnt" class="g-cnt">1</b>
+            </button>
+          </div>
+
+          <!-- 3-Column Portrait Arena: Left 13 Low | Center 26 Metallic Briefcases | Right 13 High -->
+          <div class="a1-arena">
+            <aside class="v-ladder left">
+              <div class="v-ladder-head low">低额</div>
+              <div id="ladder-low" class="v-ladder-list"></div>
+            </aside>
+
+            <div id="case-tiers" class="v-case-grid">
+              <!-- 26 silver-gold metallic briefcases injected by main.js -->
+            </div>
+
+            <aside class="v-ladder right">
+              <div class="v-ladder-head high">高额</div>
+              <div id="ladder-high" class="v-ladder-list"></div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Act 1 Bottom Phone-OS Live Comment Stream + Reina Floating Personal Case Card -->
+        <div class="a1-dock">
+          <div class="v-host-box live-chat-dock">
+            <img src="./assets/act2_tv/yuanying_host.png" alt="主持元莹" class="v-char-img left" />
+            <div class="v-dialogue-col">
+              <div class="v-dialogue-top hidden">
+                <span class="speaker-tag yuanying">主持 · 元莹</span>
+                <span id="shatter-badge" class="shatter-chip hidden">预期碎裂</span>
+              </div>
+              <div id="a1-live-chat-stream" class="live-chat-stream" aria-live="polite"></div>
+              <p id="host-dialogue-text" class="sr-sync">
+                欢迎来到《百万撤离》直播间！先挑 1 个幸运主箱！
+              </p>
+            </div>
+          </div>
+
+          <div id="personal-podium" class="v-reina-podium empty">
+            <span class="pip-live-tag"><i class="live-dot"></i>连线中</span>
+            <img src="./assets/act2_tv/reina_idle.png" alt="玲奈" class="v-char-img right" />
+            <div id="personal-case-num" class="v-podium-badge">?</div>
+            <div class="v-podium-foot">
+              <span id="personal-case-status">待选主箱</span>
+              <button id="btn-reveal-all" class="gold-btn xs hidden">一键验箱</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           ACT 2 VIEW: 竖屏港口集装箱盲盒竞拍战 (Container Wars)
+           ========================================================= -->
+      <section id="act2-view" class="act-view hidden">
+        <!-- Port Top Telemetry Bar -->
+        <div class="port-top-bar">
+          <div class="port-cash-box">
+            <span class="port-label">港口可用现金</span>
+            <strong id="port-cash-val">$32,500</strong>
+          </div>
+          <div class="port-round-box">
+            <span class="port-label">已开集装箱</span>
+            <strong id="port-count-val">0 / 5 柜</strong>
+          </div>
+          <button id="btn-evac-now" class="evac-now-btn"><img class="ui-ico" src="./assets/icons/ico_flag.png" alt="" />立刻撤离结算</button>
+        </div>
+
+        <!-- Act 2 Port Roguelike Relics & Streak Strip -->
+        <div id="a2-rogue-strip" class="a1-rogue-strip a2-rogue-strip">
+          <span id="port-mutator-chip" class="rogue-chip build">词条：待选柜</span>
+          <span id="port-streak-chip" class="rogue-chip mult">连赚 ×0</span>
+          <span id="port-relic-chip" class="rogue-chip relics" title="已装配码头肉鸽遗物">港遗物 ×0</span>
+        </div>
+
+        <!-- Act 2 Rival Bidder Psychological Interference / Heckling Ticker -->
+        <div id="port-heckle-box" class="interference-ticker hidden">
+          <span id="port-heckle-tag" class="it-tag">同行激将</span>
+          <span id="port-heckle-text" class="it-text"></span>
+        </div>
+
+        <!-- Sub-panel 2A: Select Incoming International Container -->
+        <div id="port-select-panel" class="port-panel">
+          <div class="port-section-head">
+            <h3><img class="ui-ico" src="./assets/icons/ico_ship.png" alt="" />靠港集装箱（3 选 1 竞拍）</h3>
+            <div class="port-head-right">
+              <button id="btn-refresh-lineup" type="button" class="v-mini-btn">换一批 (剩3次)</button>
+              <span id="port-bailout-note" class="bailout-chip hidden">已发放 $2,500 逆袭救济金</span>
+            </div>
+          </div>
+          <div id="port-lineup-list" class="port-lineup-list">
+            <!-- 3 rich container cards rendered by main.js -->
+          </div>
+        </div>
+
+        <!-- Sub-panel 2B: Live Auction Bidding War -->
+        <div id="port-bid-panel" class="port-panel hidden">
+          <div class="bid-hero-card">
+            <div class="bid-hero-top">
+              <span id="bid-theme-title" class="bid-theme-title"><span class="origin-tag">JP</span>东京秋叶原退运柜</span>
+              <span id="bid-serial-tag" class="bid-serial-tag">TO-408</span>
+            </div>
+            <div class="bid-visual-row">
+              <img src="./assets/container_closed.png" alt="待拍集装箱" class="bid-container-img" />
+              <div class="bid-clues-mini" id="bid-clues-list"></div>
+            </div>
+            <div class="bid-price-banner">
+              <div class="bid-price-col">
+                <span>当前最高叫价</span>
+                <strong id="bid-current-val">$3,000</strong>
+              </div>
+              <div class="bid-leader-col">
+                <span>领跑竞拍人</span>
+                <strong id="bid-leader-name">暴躁老马</strong>
+              </div>
+            </div>
+            <!-- Ticking Auction Hammer Countdown -->
+            <div class="gavel-bar-wrap">
+              <div class="gavel-bar-head">
+                <span id="gavel-status-text"><img class="ui-ico" src="./assets/icons/ico_gavel.png" alt="" />拍卖倒计时：随时落锤！</span>
+                <strong id="gavel-countdown-num">4.5s</strong>
+              </div>
+              <div class="gavel-track">
+                <div id="gavel-fill" class="gavel-fill" style="width: 100%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="bid-feed" class="bid-feed"></div>
+
+          <div class="bid-controls">
+            <button id="btn-bid-1x" class="gold-btn bid-btn">+1档加价</button>
+            <button id="btn-bid-2x" class="crimson-btn bid-btn">+2档猛砸</button>
+            <button id="btn-bid-hammer" class="emerald-btn bid-btn hidden"><img class="ui-ico" src="./assets/icons/ico_gavel.png" alt="" />立刻落锤成交</button>
+            <button id="btn-bid-pass" class="ghost-btn bid-btn">放弃换柜</button>
+          </div>
+        </div>
+
+        <!-- Sub-panel 2C: Mysterious Multi-Layer Container Unboxing -->
+        <div id="port-unbox-panel" class="port-panel hidden">
+          <div class="unbox-hero">
+            <img src="./assets/container_open.png" alt="已开启神秘集装箱" class="unbox-container-img" />
+            <div class="unbox-pnl-strip">
+              <div><span>拍下成本</span><strong id="unbox-paid-val" class="neg-text">-$5,000</strong></div>
+              <div><span>本柜已变现</span><strong id="unbox-earned-val" class="pos-text">+$0</strong></div>
+              <div><span>本柜净盈亏</span><strong id="unbox-net-val">-$5,000</strong></div>
+            </div>
+          </div>
+
+          <!-- Always-Visible Live Warehouse Break-Even & Profit Status Gauge -->
+          <div id="unbox-profit-banner" class="unbox-profit-banner is-loss">
+            <div class="upb-row">
+              <strong id="unbox-profit-status">亏本中 · 还差 $5,000 回本</strong>
+              <span id="unbox-profit-pct" class="upb-pct">回本 0%</span>
+            </div>
+            <div class="upb-track">
+              <div id="unbox-breakeven-fill" class="upb-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div id="unbox-prompt" class="unbox-prompt">
+            点击下方神秘包裹，让玲奈逐件撬开鉴定真伪！
+          </div>
+
+          <!-- Act 2 Port Unboxing Roguelike Tool Bar -->
+          <div id="a2-tool-bar" class="a1-gadget-bar a2-tool-bar">
+            <button id="btn-tool-shake" class="gadget-btn" data-tool="shake" title="X光透视：扫描任意未拆货箱，直接透视其真实估值区间！">
+              <span class="g-ico"><img class="ui-ico solo" src="./assets/icons/ico_scan.png" alt="" /></span>
+              <span class="g-name">X光透视</span>
+              <b id="tool-shake-cnt" class="g-cnt">×2</b>
+            </button>
+            <button id="btn-tool-polish" class="gadget-btn" data-tool="polish" title="黑市精修：未开货箱拆出非废品变现 +45%（配合X光透视暴赚）">
+              <span class="g-ico"><img class="ui-ico solo" src="./assets/icons/ico_flame.png" alt="" /></span>
+              <span class="g-name">黑市精修</span>
+              <b id="tool-polish-cnt" class="g-cnt">×1</b>
+            </button>
+            <button id="btn-tool-insure" class="gadget-btn" data-tool="insure" title="假货调包险：开出垃圾理赔成交价 30%">
+              <span class="g-ico"><img class="ui-ico solo" src="./assets/icons/ico_lock.png" alt="" /></span>
+              <span class="g-name">假货险</span>
+              <b id="tool-insure-cnt" class="g-cnt">×1</b>
+            </button>
+          </div>
+          <button id="btn-port-finale-bet" class="crimson-btn full hidden">
+            <img class="ui-ico" src="./assets/icons/ico_dice.png" alt="" />赌狗压轴翻倍！押 10% 赌金让最后 1 箱价值 ×2！
+          </button>
+
+          <div id="unbox-crates-grid" class="unbox-crates-grid">
+            <!-- 5-6 mystery wrapped crates -->
+          </div>
+        </div>
+
+        <!-- Sub-panel 2D: Single Container Summary -->
+        <div id="port-summary-panel" class="port-panel hidden">
+          <div class="summary-card">
+            <div class="summary-badge" id="sum-badge">本柜清点完毕</div>
+            <h3 id="sum-title"><span class="origin-tag">JP</span>东京秋叶原退运柜</h3>
+            <div class="summary-numbers">
+              <div><span>竞拍成本</span><strong id="sum-paid">-$5,000</strong></div>
+              <div><span>开箱变现</span><strong id="sum-earned">+$42,000</strong></div>
+              <div class="sum-profit-box"><span>本柜净盈亏</span><strong id="sum-profit">+$37,000</strong></div>
+            </div>
+            <p id="sum-comment" class="sum-comment">元莹：“血赚一笔！趁热打铁继续开大柜，还是见好就收撤离？”</p>
+            <div id="sum-sold-reveal" class="sum-sold-reveal hidden"></div>
+            <div class="summary-actions">
+              <button id="btn-next-container" class="gold-btn"><img class="ui-ico" src="./assets/icons/ico_ship.png" alt="" />继续拍下一柜冲百万！</button>
+              <button id="btn-summary-evac" class="emerald-outline-btn"><img class="ui-ico" src="./assets/icons/ico_flag.png" alt="" />带钱撤离 · 看 20 档热梗结局</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Port Bottom-Left Live Auction Comment Stream (Douyin / GTA 6 Live Feed) -->
+        <div class="port-host-footer live-chat-dock">
+          <img src="./assets/yuanying_host.png" alt="拍卖师元莹" class="port-host-img" />
+          <div class="port-host-text-wrap">
+            <div id="a2-live-chat-stream" class="live-chat-stream" aria-live="polite"></div>
+            <p id="port-host-line" class="sr-sync">欢迎来到国际集装箱盲盒码头直播间！</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         OVERLAY 1: REINA CASE REVEAL WITH SLOT-VAULT LOCK-IN (ACT 1)
+         ========================================================= -->
+    <div id="reveal-overlay" class="overlay hidden" role="dialog" aria-modal="true">
+      <div id="reveal-card" class="v-modal ornate-modal reveal-card">
+        <div id="reveal-case-label" class="reveal-case-tag">#12 号密码箱 · 玲奈解扣中</div>
+        <img src="./assets/act2_tv/reina_happy.png" alt="玲奈开箱" class="reveal-reina-img" />
+        <div id="reveal-verdict-chip" class="reveal-verdict-chip"><img class="ui-ico" src="./assets/icons/ico_lock.png" alt="" />密码滚轮定格中…</div>
+        <div id="act1-slot-mount" class="slot-vault-mount"></div>
+        <div id="reveal-shatter-msg" class="reveal-shatter-msg hidden"></div>
+        <div class="reveal-reina-line">
+          <span class="speaker-tag reina">玲奈</span>
+          <span id="reveal-reina-text">屏住呼吸！看看里面藏着多少……</span>
+        </div>
+        <button id="btn-reveal-continue" class="gold-btn full" disabled>锁定中…</button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         OVERLAY 2: YIFEI BANKER CALL (ACT 1 VERTICAL)
+         ========================================================= -->
+    <div id="banker-overlay" class="overlay hidden" role="dialog" aria-modal="true">
+      <div id="ringing-card" class="v-modal ringing-card hidden">
+        <div class="phone-pulse-icon"><img class="ui-ico xl" src="./assets/icons/ico_phone.png" alt="来电" /></div>
+        <h2>翡翠包厢来电中……</h2>
+        <p>神秘人 <strong class="hl-emerald">一菲</strong> 正在评估你的撤离底线</p>
+      </div>
+
+      <div id="banker-duel-card" class="v-modal ornate-modal banker-duel-card hidden">
+        <div class="v-banker-cg-wrap">
+          <img src="./assets/act2_tv/socialite.png" alt="神秘报价人一菲" class="v-banker-cg" />
+          <div class="v-banker-overlay-head">
+            <span class="speaker-tag yifei">神秘报价人 · 一菲</span>
+            <span id="banker-round-chip" class="round-chip">第 1 轮</span>
+          </div>
+        </div>
+
+        <p id="yifei-quote-text" class="v-yifei-quote">“不多不少，刚好卡在你最犹豫的那条线上。”</p>
+
+        <div class="v-offer-box">
+          <div class="offer-header-row">
+            <span class="offer-eyebrow">一菲现金报价</span>
+            <span id="banker-tactic-tag" class="tactic-tag">精准试探</span>
+          </div>
+          <div id="banker-offer-amount" class="banker-offer-amount">$86,000</div>
+          <div id="banker-regret-banner" class="regret-banner hidden">
+            <img class="ui-ico" src="./assets/icons/ico_alert.png" alt="" />曾拒 <strong id="regret-peak-val">$0</strong>（缩水 <strong id="regret-delta-val">-$0</strong>）
+          </div>
+        </div>
+
+        <div class="v-compare-grid">
+          <div class="cmp-item"><span>均值 EV</span><strong id="banker-ev-val">$131k</strong></div>
+          <div class="cmp-item"><span>占均值</span><strong id="banker-ratio-val">65%</strong></div>
+          <div class="cmp-item"><span>最低箱</span><strong id="banker-min-val" class="low-text">$0.01</strong></div>
+          <div class="cmp-item"><span>最高箱</span><strong id="banker-max-val" class="high-text">$100万</strong></div>
+        </div>
+
+        <div id="banker-remaining-pills" class="rem-pills"></div>
+
+        <!-- Studio Audience & Host Psychological Interference Ticker (Random 劝退动摇 vs 起哄激将) -->
+        <div id="banker-interference-box" class="interference-ticker hidden">
+          <span id="banker-intr-tag" class="it-tag">观众起哄</span>
+          <span id="banker-intr-text" class="it-text"></span>
+        </div>
+
+        <!-- Compact Side-by-Side Micro-Actions Row (赌狗立誓 | 反报价) -->
+        <div class="offer-tools-row">
+          <button id="btn-gambler-vow" type="button" class="gambler-vow-btn" title="下轮不爆$10万+ ➔ 倍率 +0.25 & 保底 +$5k">
+            <img class="ui-ico" src="./assets/icons/ico_flame.png" alt="" /><span id="gambler-vow-text">赌狗立誓</span>
+          </button>
+          <button id="btn-toggle-counter" class="emerald-outline-btn"><img class="ui-ico" src="./assets/icons/ico_phone.png" alt="" />反报价 (1)</button>
+        </div>
+
+        <!-- Expandable Counter Offer Form (Only shown when clicked) -->
+        <div class="counter-section">
+          <div id="counter-form" class="counter-form hidden">
+            <div class="counter-input-group">
+              <input id="counter-input" type="number" min="1" step="500" placeholder="输入期望价位" />
+              <button id="btn-submit-counter" class="emerald-btn">叫板</button>
+            </div>
+            <small class="counter-hint">卡在底线内直接成交；太贪会冷拒！</small>
+          </div>
+          <div id="counter-feedback" class="counter-feedback hidden"></div>
+        </div>
+
+        <!-- Codex Hardware Red & Blue Consoles -->
+        <div class="v-decision-console">
+          <div class="glass-button-station">
+            <div id="glass-cover" class="glass-cover">
+              <span class="glass-hint">▲ 掀开玻璃罩</span>
+            </div>
+            <button id="btn-deal" class="deal-console-btn" disabled>
+              <span class="btn-main-text">拍键成交 · DEAL</span>
+              <span id="btn-deal-sub" class="btn-sub-text">带走 $0</span>
+            </button>
+          </div>
+          <button id="btn-no-deal" class="nodeal-console-btn">
+            <span class="btn-main-text">继续赌 · NO DEAL</span>
+            <span id="btn-nodeal-sub" class="btn-sub-text">进入下轮</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         OVERLAY 3: ACT 1 FINAL 2 SWAP
+         ========================================================= -->
+    <div id="swap-overlay" class="overlay hidden" role="dialog" aria-modal="true">
+      <div class="v-modal swap-card">
+        <div class="swap-eyebrow">FINAL SHOWDOWN · 终极换箱</div>
+        <h2>只剩最后 2 个密码箱！</h2>
+        <p class="swap-sub">
+          场上仅余 <strong id="swap-val-a" class="low-text">$5</strong> 与
+          <strong id="swap-val-b" class="high-text">$750,000</strong>
+        </p>
+        <div class="v-swap-choices">
+          <button id="btn-keep-case" class="swap-choice-card">
+            <div class="swap-case-visual">
+              <img src="./assets/ui_case_closed.png" alt="坚守主箱" />
+              <span class="swap-case-num" id="swap-personal-num">#15</span>
+            </div>
+            <strong>坚守主箱</strong>
+          </button>
+          <button id="btn-swap-case" class="swap-choice-card">
+            <div class="swap-case-visual">
+              <img src="./assets/ui_case_closed.png" alt="交换箱子" />
+              <span class="swap-case-num" id="swap-other-num">#7</span>
+            </div>
+            <strong>交换最后箱</strong>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         OVERLAY 4: ACT 1 -> ACT 2 BRIDGE TRANSITION
+         ========================================================= -->
+    <div id="bridge-overlay" class="overlay hidden" role="dialog" aria-modal="true">
+      <div class="v-modal ornate-modal bridge-card">
+        <div class="bridge-eyebrow">第一幕演播厅结束 · 资金结算</div>
+        <h2 id="bridge-title">精准落袋 · 拿到启动本金！</h2>
+        <div class="bridge-cash-grid">
+          <div class="b-stat hi">
+            <span>第一幕带走本金</span>
+            <strong id="bridge-won-val">$32,500</strong>
+          </div>
+          <div class="b-stat">
+            <span>主箱真实金额</span>
+            <strong id="bridge-personal-val">$1</strong>
+          </div>
+        </div>
+        <div id="bridge-bailout-box" class="bridge-bailout hidden">
+          <img class="ui-ico" src="./assets/icons/ico_alert.png" alt="" />本金不足，港口保安拒绝入场！
+        </div>
+        <p id="bridge-teaser" class="bridge-teaser">
+          目前暂列 <strong>第 1 / 20 档</strong>，距离 <strong>$1,000,000 还清百万债务</strong> 还差 $967,500！<br />
+          带上这笔本金杀入国际港口，竞拍神秘集装箱，开启暴富翻盘战！
+        </p>
+        <div class="bridge-actions">
+          <button id="btn-go-port" class="gold-btn full lg"><img class="ui-ico" src="./assets/icons/ico_ship.png" alt="" />杀入港口 · 竞拍集装箱冲百万！</button>
+          <button id="btn-evac-after-act1" class="ghost-btn full"><img class="ui-ico" src="./assets/icons/ico_flag.png" alt="" />不赌了，直接结算看 20 档热梗结局</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         OVERLAY 5: ACT 2 ITEM ARTWORK + 4-TILE PROGRESSIVE APPRAISAL + SLOT-VAULT
+         ========================================================= -->
+    <div id="item-reveal-overlay" class="overlay hidden" role="dialog" aria-modal="true">
+      <div id="item-reveal-card" class="v-modal ornate-modal item-reveal-card">
+        <div id="item-modal-pnl-bar" class="item-modal-pnl-bar is-loss">
+          <span id="item-modal-pnl-status">本柜实时盈亏：亏本中 -$5,000</span>
+          <strong id="item-modal-pnl-roi">回本 0%</strong>
+        </div>
+        <div id="item-wrap-tag" class="item-wrap-tag">撬开：厚重钢制保险柜</div>
+        <div id="item-twist-banner" class="item-twist-banner hidden"><img class="ui-ico" src="./assets/icons/ico_flame.png" alt="" />稀有珍品 · 逐块鉴宝估值波动中！！</div>
+
+        <!-- Visual Item Artwork + 4-Tile Progressive Reveal Grid -->
+        <div id="item-art-stage" class="item-art-stage">
+          <img id="item-art-img" src="./assets/items/item_mystery_safe.png" alt="货柜物品图样" class="item-art-img" />
+          <div id="item-puzzle-grid" class="item-puzzle-grid hidden">
+            <button type="button" class="puzzle-tile" data-tile="0"><span>①</span><small>外观品相</small></button>
+            <button type="button" class="puzzle-tile" data-tile="1"><span>②</span><small>工艺细节</small></button>
+            <button type="button" class="puzzle-tile" data-tile="2"><span>③</span><small>暗标排查</small></button>
+            <button type="button" class="puzzle-tile" data-tile="3"><span>④</span><small>权威终检</small></button>
+          </div>
+          <div id="item-rarity-ribbon" class="item-rarity-ribbon hidden">稀有鉴宝</div>
+        </div>
+
+        <!-- Live Valuation Fluctuation Sparkline (shown during 4-tile progressive appraisal) -->
+        <div id="appraisal-chart-wrap" class="appraisal-chart-wrap hidden">
+          <div class="appraisal-chart-head">
+            <span><img class="ui-ico" src="./assets/icons/ico_radar.png" alt="" />实时估值波动</span>
+            <strong id="appraisal-trend-tag">等待第一块揭晓…</strong>
+          </div>
+          <svg id="appraisal-sparkline" class="appraisal-sparkline" viewBox="0 0 260 44" preserveAspectRatio="none"></svg>
+        </div>
+
+        <h3 id="item-name-val" class="item-name-val"><img class="ui-ico" src="./assets/icons/ico_lock.png" alt="" />密码解扣鉴定中…</h3>
+        <div id="appraisal-heckle-box" class="interference-ticker hidden">
+          <span id="appraisal-heckle-tag" class="it-tag">同行干扰</span>
+          <span id="appraisal-heckle-text" class="it-text"></span>
+        </div>
+        <div id="act2-slot-mount" class="slot-vault-mount"></div>
+        <p id="item-note-val" class="item-note-val">玲奈正在撬开铁链，估价滚轮高速旋转中……</p>
+
+        <div id="item-reveal-actions" class="item-reveal-actions">
+          <button id="btn-item-cashout" class="emerald-btn full hidden"><img class="ui-ico" src="./assets/icons/ico_cash.png" alt="" />见高就抛！按当前估价落袋</button>
+          <button id="btn-item-continue" class="gold-btn full">估价锁定中…</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         OVERLAY 6: ACT 2 MID-UNBOXING INTERRUPTER INQUIRY!
+         ========================================================= -->
+    <div id="interrupt-overlay" class="overlay hidden" role="dialog" aria-modal="true">
+      <div class="v-modal ornate-modal interrupt-card">
+        <div class="interrupt-alert-bar"><img class="ui-ico" src="./assets/icons/ico_alert.png" alt="" />开箱中途 · 有人闯入干扰询价！</div>
+        <div class="interrupt-who">
+          <img id="intr-avatar" src="./assets/yifei_banker.png" alt="干扰买家" class="intr-avatar" />
+          <div class="intr-meta">
+            <strong id="intr-name">翡翠买家 · 一菲</strong>
+            <span id="intr-role" class="intr-role-tag">神秘大鳄</span>
+          </div>
+        </div>
+        <p id="intr-quote" class="intr-quote">“慢着！那个箱子别拆了，我出钱直接买走！”</p>
+        <div class="intr-offer-box">
+          <span id="intr-target-desc">买断目标</span>
+          <strong id="intr-offer-val">$45,000</strong>
+          <small id="intr-pnl-preview" class="intr-pnl-preview">卖给对方后本柜盈亏预览</small>
+        </div>
+        <div class="intr-actions">
+          <button id="btn-intr-accept" class="gold-btn full"><img class="ui-ico" src="./assets/icons/ico_cash.png" alt="" />卖给他！立刻变现落袋</button>
+          <button id="btn-intr-reject" class="crimson-btn full"><img class="ui-ico" src="./assets/icons/ico_gavel.png" alt="" />免谈！我自己全部撬开</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         OVERLAY 7: 20-TIER DEBT PUNISHMENT × MEME RICH VERDICT!
+         ========================================================= -->
+    <div id="verdict-overlay" class="overlay hidden" role="dialog" aria-modal="true">
+      <div id="verdict-card" class="v-modal ornate-modal verdict-card">
+        <div class="verdict-top-badges">
+          <span id="verdict-tier-badge" class="verdict-tier-badge">欠债结局 1 / 20 · 0万档</span>
+          <span id="verdict-code-badge" class="verdict-code-badge">辣刑</span>
+        </div>
+
+        <div class="verdict-cg-frame">
+          <img id="verdict-cg-img" src="./assets/ending_chili_punish.png" alt="抽象热梗结局图" class="verdict-cg-img" />
+          <span id="verdict-meme-stamp" class="verdict-meme-stamp">微辣警告 · 耳朵喷火</span>
+        </div>
+
+        <h2 id="verdict-title" class="verdict-title">绑椅狂炫 100 斤变态辣朝天椒 · 喷射战士</h2>
+
+        <div class="verdict-cash-row">
+          <div class="v-cash-main">
+            <span>最终撤离资产</span>
+            <strong id="verdict-final-cash">$32,500</strong>
+          </div>
+          <div class="v-cash-gap">
+            <span id="verdict-gap-label">距还清百万债务</span>
+            <strong id="verdict-gap-val">仍欠 $967,500</strong>
+          </div>
+        </div>
+
+        <!-- 20-Tier Visual Progress Ladder (1-10 Debt Unpaid / 11-20 Debt Cleared Every $100k!) -->
+        <div class="twenty-ladder-wrap">
+          <div id="twenty-ladder-bars" class="twenty-ladder-bars"></div>
+          <div class="twenty-ladder-caption">
+            <span>第1档 欠债0万</span>
+            <span id="twenty-ladder-pos">第11档 还清$100万</span>
+            <span>第20档 $190万+神豪</span>
+          </div>
+        </div>
+
+        <div class="verdict-roast-box">
+          <p id="verdict-roast" class="verdict-roast"></p>
+          <p id="verdict-taunt" class="verdict-taunt"></p>
+        </div>
+
+        <div class="verdict-journey" id="verdict-journey"></div>
+
+        <div class="verdict-actions">
+          <button id="btn-play-again" class="gold-btn full lg"><img class="ui-ico" src="./assets/icons/ico_flame.png" alt="" />不服！再来一把逆天还债！</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         OVERLAY 8: RULES MODAL
+         ========================================================= -->
+    <div id="rules-overlay" class="overlay hidden" role="dialog" aria-modal="true">
+      <div class="v-modal rules-card">
+        <div class="rules-head">
+          <h3>《百万撤离》双幕连环规则</h3>
+          <button id="btn-close-rules" class="v-icon-btn">✕</button>
+        </div>
+        <ol class="rules-list">
+          <li><strong>第一幕 · 演播厅猜箱：</strong>26 个密码箱（$0.01–$100万），选 1 个主箱后按 6-5-4-3-2-1-1-1-1 逐轮淘汰，搭配限量 <strong>SCAN/RADAR/SWAP</strong> 排雷道具对抗一菲卡点报价（拒第3/6轮报价可+1扫箱）。</li>
+          <li><strong>第二幕 · 港口集装箱盲盒：</strong>第一幕赢多少就带多少真本金进港口（绝无白送救济金！），从 11 大国际/底层货柜中偷窥线索、与老马/双子/一菲实时竞拍，内含 <strong>85 种物品与 4 块渐进式鉴宝估值波动</strong>（支持「见高就抛」或硬赌终检）！</li>
+          <li><strong>20 档抽象还债 × 热梗结局（每 10 万一变）：</strong>背负 $1,000,000 债务！第 1–10 档（$0–$99.9万）没还清债将被债主施以各种非人抽象惩罚（吃100斤朝天椒、套泳圈捞海水过滤器、灌10升苦瓜汁等）；第 11–20 档（$100万–$190万+）还清百万每多赚 10 万解锁一档热梗神豪结局！</li>
+        </ol>
+        <button id="btn-rules-ok" class="gold-btn full">明白，继续冲百万！</button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         OVERLAY 8B: ACT 1 ROGUELIKE 3-CHOOSE-1 BUILD / RELIC DRAFT
+         ========================================================= -->
+    <div id="rogue-draft-overlay" class="overlay hidden" role="dialog" aria-modal="true">
+      <div class="v-modal ornate-modal rogue-draft-card">
+        <div id="rogue-draft-eyebrow" class="rogue-draft-eyebrow">ROGUELIKE BUILD · 开局肉鸽流派 3 选 1</div>
+        <h2 id="rogue-draft-title">选择本局专属流派天赋！</h2>
+        <p id="rogue-draft-sub" class="rogue-draft-sub">不同流派将彻底改变本局开箱、排雷与第二幕港口策略！</p>
+        <div id="rogue-draft-grid" class="rogue-draft-grid">
+          <!-- 3 Neo-Pop roguelike choice cards injected by main.js -->
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         INTERACTIVE 4-PANEL ANIME STORY COMIC OVERLAY (序章 & 码头过场)
+         ========================================================= -->
+    <div id="comic-overlay" class="comic-overlay hidden" role="dialog" aria-modal="true">
+      <div class="comic-shell">
+        <div class="comic-topbar">
+          <span id="comic-chapter-tag" class="comic-chapter-tag">序章 · 绝境求生</span>
+          <span id="comic-step-indicator" class="comic-step-indicator">1 / 4</span>
+          <button id="btn-comic-skip" class="v-mini-btn">跳过漫画 ▶</button>
+        </div>
+
+        <div id="comic-panels-wrap" class="comic-panels-wrap">
+          <!-- 4 sliced vertical anime manga panels populated by main.js -->
+        </div>
+
+        <div class="comic-caption-box">
+          <div id="comic-caption-title" class="comic-caption-title">【半年前 · 公司破产】</div>
+          <p id="comic-caption-text" class="comic-caption-text"></p>
+        </div>
+
+        <button id="btn-comic-next" class="gold-btn full lg">下一格漫画 ▶</button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         CINEMA ANIME CUT-IN LAYER (开场 / 玲奈关键开箱 / 中途截胡 / 破门)
+         ========================================================= -->
+    <div id="cutin-overlay" class="cutin-overlay hidden" role="presentation"></div>
+
+    <!-- =========================================================
+         OPENING FULL-BLEED VERTICAL COVER (手机直播游戏启动封面)
+         ========================================================= -->
+    <div id="intro-overlay" class="overlay intro-overlay">
+      <div class="intro-splash-shell">
+        <div class="intro-splash-top">
+          <span class="live-pill"><i class="live-dot"></i>LIVE · $1,000,000</span>
+          <span class="intro-ver-pill">26箱 × 港口盲盒</span>
+        </div>
+
+        <div class="intro-splash-spacer"></div>
+
+        <div class="intro-splash-bottom">
+          <img id="intro-logo-img" src="./assets/engine_pack/sprites/ananta_os/ananta_logo_title.png" alt="百万撤离" class="intro-logo-img" />
+
+          <div class="intro-mode-row">
+            <label class="mode-radio active" data-mode="abyss">
+              <input type="radio" name="start-mode" value="abyss" checked />
+              <strong>高压撤离</strong>
+            </label>
+            <label class="mode-radio" data-mode="classic">
+              <input type="radio" name="start-mode" value="classic" />
+              <strong>纯粹随机</strong>
+            </label>
+          </div>
+
+          <button id="btn-start-show" class="intro-start-btn">点击进入直播间</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ACT 1 UNIFIED AMERICAN TV BROADCAST UI ROOT (Original 26-Case Gameplay)
+       ========================================================= -->
+  <div id="act1-tv-root" class="hidden">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="a1-i-menu" viewBox="0 0 32 32"><path d="M6 9h20M6 16h20M6 23h20"/></symbol>
+      <symbol id="a1-i-close" viewBox="0 0 32 32"><path d="M8 8l16 16M24 8L8 24"/></symbol>
+      <symbol id="a1-i-scan" viewBox="0 0 32 32"><circle cx="13" cy="13" r="8"/><path d="M19 19l9 9"/></symbol>
+      <symbol id="a1-i-radar" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="5"/><path d="M16 16L25 7"/></symbol>
+      <symbol id="a1-i-swap" viewBox="0 0 32 32"><path d="M5 11h21l-6-6M27 21H6l6 6"/></symbol>
+    </svg>
+    <main id="act1-tv-stage">
+      <header class="hud">
+        <div class="live"><span class="live-dot">LIVE</span><b id="a1-viewers">14.2万</b></div>
+        <div class="debt"><small>还欠</small><b id="a1-debt">$1,000,000</b></div>
+        <button type="button" id="a1-btn-menu" class="icon-btn" aria-label="菜单"><svg><use href="#a1-i-menu"/></svg></button>
+      </header>
+      <div class="rounds">
+        <span id="a1-round-no" class="round-no">选幸运主箱</span>
+        <div class="cash"><span>均值</span><b id="a1-ev">$13.1万</b></div>
+        <span id="a1-streak" class="streak"></span>
+      </div>
+      <div class="ticker">
+        <strong id="a1-tick-who">演播厅</strong>
+        <div class="crawl"><span id="a1-tick-text"></span></div>
+      </div>
+
+      <!-- 主舞台：26箱 -->
+      <section id="a1-tv-main" class="scene studio hidden">
+        <div class="a1-board" aria-label="26档奖金记分牌">
+          <div id="a1-board-lo" class="a1-board-lo"></div>
+          <div id="a1-board-hi" class="a1-board-hi"></div>
+        </div>
+        <div id="a1-cases-wall" class="cases-wall"></div>
+        <div id="a1-live-feed" class="a1-live-feed" aria-hidden="true"></div>
+        <img class="stage-yy" src="./assets/act2_tv/yuanying_host.png" alt="元莹" />
+        <img class="stage-reina" src="./assets/act2_tv/reina_idle.png" alt="玲奈" />
+        <div class="third"><em id="a1-prompt-who">主持 元莹</em><p id="a1-prompt-text">选 1 个幸运主箱</p></div>
+        <footer id="a1-dock-normal" class="dock">
+          <button type="button" id="a1-btn-pool" class="pool"><span>最高剩余</span><b id="a1-pool-best">$100万</b></button>
+          <button type="button" class="tool" data-tool="scan"><svg><use href="#a1-i-scan"/></svg><span>扫箱</span><i>1</i></button>
+          <button type="button" class="tool" data-tool="radar"><svg><use href="#a1-i-radar"/></svg><span>雷达</span><i>1</i></button>
+          <button type="button" class="tool" data-tool="swap"><svg><use href="#a1-i-swap"/></svg><span>换箱</span><i>1</i></button>
+        </footer>
+        <footer id="a1-dock-proveout" class="dock one hidden">
+          <button type="button" id="a1-btn-reveal-all" class="btn yellow">一键验箱 · 进入港口</button>
+        </footer>
+      </section>
+
+      <!-- 开箱揭晓 -->
+      <section id="a1-tv-reveal" class="full burst hidden">
+        <div class="head"><em id="a1-rv-tag">#1 号箱</em><span id="a1-rv-best">最高剩 $100万</span></div>
+        <img class="rv-case-img" src="./assets/ui_case_opened.png" alt="打开的密码箱" />
+        <b id="a1-rv-val" class="banner">$500</b>
+        <div id="a1-rv-sub" class="sub-tag hidden"></div>
+        <img id="a1-rv-reina" class="guest" src="./assets/act2_tv/reina_happy.png" alt="玲奈" />
+        <div class="third"><em>玲奈 开箱嘉宾</em><p id="a1-rv-say"></p></div>
+        <div class="actions one"><button type="button" id="a1-rv-next" class="btn yellow">继续</button></div>
+      </section>
+
+      <!-- 一菲来电：双框连线 -->
+      <section id="a1-tv-call" class="full call hidden" role="dialog" aria-modal="true" aria-label="一菲来电">
+        <div id="a1-call-tag" class="call-tag">第 1 次来电 · 剩 20 箱</div>
+        <div class="call-box l"><img src="./assets/act2_tv/socialite.png" alt="一菲" /></div>
+        <div class="call-box r"><img src="./assets/act2_tv/hero.png" alt="你" /></div>
+        <div class="call-name l">神秘人 一菲</div>
+        <div class="call-name r">你<small id="a1-call-after"></small></div>
+        <div class="panel">
+          <div id="a1-call-regret" class="call-regret hidden"></div>
+          <p id="a1-call-say"></p>
+          <strong id="a1-call-offer">$46,500</strong>
+          <div class="row">
+            <button type="button" id="a1-btn-deal" class="btn green"><span>成交 DEAL</span><small id="a1-btn-deal-sub"></small></button>
+            <button type="button" id="a1-btn-nodeal" class="btn red"><span>继续 NO DEAL</span><small id="a1-btn-nodeal-sub"></small></button>
+          </div>
+          <div class="haggle">
+            <span>还价</span>
+            <button type="button" class="chip" data-pct="10">+10%</button>
+            <button type="button" class="chip" data-pct="20">+20%</button>
+            <button type="button" class="chip" data-pct="30">+30%</button>
+            <button type="button" id="a1-btn-vow" class="chip vow">立誓 +0.25×</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 终极 2 箱换箱 -->
+      <section id="a1-tv-swap" class="full burst hidden">
+        <div class="head"><em>终极换箱</em><span>只剩最后 2 箱</span></div>
+        <div class="board">
+          <div><span>场上较小</span><b id="a1-sw-a">$5</b></div>
+          <div><span>场上较大</span><b id="a1-sw-b">$750,000</b></div>
+        </div>
+        <img class="guest mid" src="./assets/act2_tv/reina_idle.png" alt="玲奈" />
+        <div class="third"><em>主持 元莹</em><p>坚守主箱，还是换走最后一只？</p></div>
+        <div class="actions">
+          <button type="button" id="a1-btn-keep" class="btn green">坚守主箱</button>
+          <button type="button" id="a1-btn-swap" class="btn red">交换最后箱</button>
+        </div>
+      </section>
+
+      <!-- 第一幕结算 → 进港口 -->
+      <section id="a1-tv-bridge" class="full burst hidden">
+        <div class="head"><em>第一幕结算</em><span>带走启动本金</span></div>
+        <b id="a1-br-val" class="banner">$46,500</b>
+        <div class="board">
+          <div><span>主箱真实金额</span><b id="a1-br-personal">$1</b></div>
+          <div><span>距还清百万</span><b id="a1-br-gap">$953,500</b></div>
+        </div>
+        <img id="a1-br-reina" class="guest mid" src="./assets/act2_tv/reina_happy.png" alt="玲奈" />
+        <div class="third"><em>玲奈 开箱嘉宾</em><p id="a1-br-say"></p></div>
+        <div class="actions">
+          <button type="button" id="a1-btn-leave-act1" class="btn green">离场看结局</button>
+          <button type="button" id="a1-btn-go-port" class="btn yellow">杀入港口冲百万</button>
+        </div>
+      </section>
+
+      <!-- 开局流派 / 肉鸽遗物三选一 -->
+      <section id="a1-tv-draft" class="full burst hidden">
+        <div class="head"><em id="a1-draft-tag">开局流派</em><span>三选一</span></div>
+        <div id="a1-draft-list" class="relics"></div>
+      </section>
+
+      <!-- 弹层 -->
+      <section id="a1-tv-sheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="a1-sheet-title">
+        <div class="sheet-card">
+          <header>
+            <h2 id="a1-sheet-title"></h2>
+            <button type="button" id="a1-sheet-close" class="icon-btn" aria-label="关闭"><svg><use href="#a1-i-close"/></svg></button>
+          </header>
+          <div id="a1-sheet-body"></div>
+        </div>
+      </section>
+      <div id="a1-tv-wipe" aria-hidden="true"><i></i></div>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       ACT 2 COMPLETE AMERICAN TV BROADCAST UI ROOT
+       ========================================================= -->
+  <div id="act2-tv-root" class="hidden">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="tv-i-menu" viewBox="0 0 32 32"><path d="M6 9h20M6 16h20M6 23h20"/></symbol>
+      <symbol id="tv-i-close" viewBox="0 0 32 32"><path d="M8 8l16 16M24 8L8 24"/></symbol>
+      <symbol id="tv-i-left" viewBox="0 0 32 32"><path d="M20 6L10 16l10 10"/></symbol>
+      <symbol id="tv-i-right" viewBox="0 0 32 32"><path d="M12 6l10 10-10 10"/></symbol>
+      <symbol id="tv-i-shake" viewBox="0 0 32 32"><path d="M3 16s5-8 13-8 13 8 13 8-5 8-13 8S3 16 3 16z"/><circle cx="16" cy="16" r="4"/></symbol>
+      <symbol id="tv-i-polish" viewBox="0 0 32 32"><path d="M16 4l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></symbol>
+      <symbol id="tv-i-insure" viewBox="0 0 32 32"><path d="M16 4l11 4v8c0 7-5 11-11 13C10 27 5 23 5 16V8z"/></symbol>
+    </svg>
+    <main id="act2-tv-stage">
+      <header class="hud">
+        <div class="live"><span class="live-dot">LIVE</span><b id="tv-viewers">26.0万</b></div>
+        <div class="debt"><small id="tv-debt-label">还差</small><b id="tv-debt">$1,000,000</b></div>
+        <button type="button" id="tv-btn-menu" class="icon-btn" aria-label="菜单"><svg><use href="#tv-i-menu"/></svg></button>
+      </header>
+      <div class="rounds">
+        <span id="tv-round-no" class="round-no">第1柜 共5柜</span>
+        <div class="cash"><span>现金</span><b id="tv-cash">$0</b></div>
+        <span id="tv-streak" class="streak"></span>
+      </div>
+      <div class="ticker">
+        <strong id="tv-tick-who">港口直播</strong>
+        <div class="crawl"><span id="tv-tick-text"></span></div>
+      </div>
+
+      <!-- 选柜 -->
+      <section id="tv-select" class="scene port hidden">
+        <div class="lot-title"><em id="tv-lot-grade"></em><h1 id="tv-lot-name"></h1></div>
+        <img id="tv-lot-img" class="lot-img" src="./assets/act2_tv/container.png" alt="" />
+        <button type="button" id="tv-lot-prev" class="arrow l" aria-label="上一个货柜"><svg><use href="#tv-i-left"/></svg></button>
+        <button type="button" id="tv-lot-next" class="arrow r" aria-label="下一个货柜"><svg><use href="#tv-i-right"/></svg></button>
+        <div id="tv-lot-dots" class="dots" aria-hidden="true"></div>
+        <div class="board">
+          <div><span>预估货值</span><b id="tv-lot-range"></b></div>
+          <div><span id="tv-lot-step"></span><b id="tv-lot-start"></b></div>
+        </div>
+        <button type="button" id="tv-lot-info" class="mut"><b id="tv-lot-mut"></b><span>看词条和全部线索</span></button>
+        <div class="third"><em id="tv-lot-who">门缝线索</em><p id="tv-lot-clue"></p></div>
+        <footer class="dock three">
+          <button type="button" id="tv-btn-leave" class="btn plain">离场结算</button>
+          <button type="button" id="tv-btn-refresh" class="btn plain"></button>
+          <button type="button" id="tv-btn-start" class="btn red"></button>
+        </footer>
+      </section>
+
+      <!-- 竞拍 -->
+      <section id="tv-bid" class="scene port hidden">
+        <div class="lot-title"><em id="tv-bid-serial"></em><h1 id="tv-bid-name"></h1></div>
+        <img id="tv-bid-img" class="lot-img small" src="./assets/act2_tv/container.png" alt="" />
+        <div class="price"><span id="tv-bid-leader"></span><b id="tv-bid-price"></b></div>
+        <div class="gavel"><i id="tv-gavel-fill"></i><b id="tv-gavel-num"></b></div>
+        <div id="tv-bidders" class="bidders"></div>
+        <div class="third"><em id="tv-bid-who"></em><p id="tv-bid-say"></p></div>
+        <footer id="tv-bid-dock" class="dock">
+          <button type="button" id="tv-btn-pass" class="btn plain">放弃</button>
+          <button type="button" id="tv-btn-b1" class="btn green"></button>
+          <button type="button" id="tv-btn-b2" class="btn red"></button>
+          <button type="button" id="tv-btn-hammer" class="btn yellow hidden">落锤</button>
+        </footer>
+      </section>
+
+      <!-- 拆箱 -->
+      <section id="tv-unbox" class="scene inside hidden">
+        <div class="pnl">
+          <div><span>成本</span><b id="tv-u-paid"></b></div>
+          <div><span>已变现</span><b id="tv-u-earned"></b></div>
+          <div id="tv-u-netbox"><span id="tv-u-netlabel"></span><b id="tv-u-net"></b></div>
+          <i id="tv-u-fill"></i>
+        </div>
+        <button type="button" id="tv-u-mut" class="mut slim"><b></b><span>查看词条</span></button>
+        <div id="tv-packs" class="packs"></div>
+        <button type="button" id="tv-btn-finale" class="btn red finale hidden"></button>
+        <div class="third"><em>玲奈 开箱嘉宾</em><p id="tv-u-say" aria-live="polite"></p></div>
+        <footer class="dock three">
+          <button type="button" class="tool" data-tool="shake"><svg><use href="#tv-i-shake"/></svg><span>X光透视</span><i></i></button>
+          <button type="button" class="tool" data-tool="polish"><svg><use href="#tv-i-polish"/></svg><span>黑市精修</span><i></i></button>
+          <button type="button" class="tool" data-tool="insure"><svg><use href="#tv-i-insure"/></svg><span>假货险</span><i></i></button>
+        </footer>
+      </section>
+
+      <!-- 开箱结果 / 四步鉴宝 -->
+      <section id="tv-item" class="full burst hidden">
+        <div class="head"><em id="tv-it-tag"></em><span id="tv-it-pnl"></span></div>
+        <div class="monitor"><img id="tv-it-img" alt="" /><div id="tv-it-tiles" class="tiles"></div></div>
+        <h2 id="tv-it-name"></h2>
+        <b id="tv-it-val" class="banner"></b>
+        <ol id="tv-it-steps" class="steps"></ol>
+        <img id="tv-it-reina" class="guest" src="./assets/act2_tv/reina_idle.png" alt="" />
+        <div class="third"><em>玲奈 开箱嘉宾</em><p id="tv-it-say" aria-live="polite"></p></div>
+        <div class="actions">
+          <button type="button" id="tv-it-cash" class="btn green"></button>
+          <button type="button" id="tv-it-next" class="btn yellow"></button>
+        </div>
+      </section>
+
+      <!-- 中途截胡 -->
+      <section id="tv-intr" class="full call hidden" role="dialog" aria-modal="true" aria-label="有人出价截胡">
+        <div class="call-tag">突发连线　有人要截胡</div>
+        <div class="call-box l"><img id="tv-in-img" alt="" /></div>
+        <div class="call-box r"><img src="./assets/act2_tv/hero.png" alt="你握紧拳头" /></div>
+        <div class="call-name l" id="tv-in-name"></div>
+        <div class="call-name r">你<small id="tv-in-after"></small></div>
+        <div class="panel">
+          <p id="tv-in-say"></p>
+          <strong id="tv-in-offer"></strong>
+          <p id="tv-in-target"></p>
+          <div class="row">
+            <button type="button" id="tv-in-yes" class="btn green">卖给对方</button>
+            <button type="button" id="tv-in-no" class="btn red">自己开</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 单柜结算 -->
+      <section id="tv-sum" class="full burst hidden">
+        <div class="head"><em id="tv-su-tag"></em><span id="tv-su-name"></span></div>
+        <b id="tv-su-net" class="banner"></b>
+        <div class="board">
+          <div><span>成本</span><b id="tv-su-paid"></b></div>
+          <div><span>变现</span><b id="tv-su-earned"></b></div>
+        </div>
+        <button type="button" id="tv-su-sold" class="mut hidden"><b></b><span>看卖掉的东西</span></button>
+        <img id="tv-su-img" class="guest mid" alt="" />
+        <div class="third"><em>元莹 拍卖师</em><p id="tv-su-say"></p></div>
+        <div class="actions">
+          <button type="button" id="tv-su-leave" class="btn green">离场结算</button>
+          <button type="button" id="tv-su-next" class="btn yellow">下一柜</button>
+        </div>
+      </section>
+
+      <!-- 遗物三选一 -->
+      <section id="tv-relic" class="full burst hidden">
+        <div class="head"><em>港口遗物</em><span>三选一</span></div>
+        <div id="tv-relics" class="relics"></div>
+      </section>
+
+      <!-- 弹层 -->
+      <section id="tv-sheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="tv-sheet-title">
+        <div class="sheet-card">
+          <header>
+            <h2 id="tv-sheet-title"></h2>
+            <button type="button" id="tv-sheet-close" class="icon-btn" aria-label="关闭"><svg><use href="#tv-i-close"/></svg></button>
+          </header>
+          <div id="tv-sheet-body"></div>
+        </div>
+      </section>
+      <div id="tv-wipe" aria-hidden="true"><i></i></div>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       20-TIER AMERICAN TV ENDING UI ROOT (ending_01.jpg - ending_20.jpg)
+       ========================================================= -->
+  <div id="ending-tv-root" class="hidden">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="en-i-close" viewBox="0 0 32 32"><path d="M8 8l16 16M24 8L8 24"/></symbol>
+    </svg>
+    <main id="ending-tv-stage">
+      <section id="en-ending" class="ending">
+        <img id="en-art" class="art" alt="" />
+        <span id="en-no" class="no"></span>
+        <span id="en-stamp" class="stamp"></span>
+        <div class="foot">
+          <div class="third"><em id="en-kind"></em><p><span id="en-title"></span></p></div>
+          <div class="money">
+            <div><span>最终资产</span><b id="en-cash"></b></div>
+            <div><span id="en-gap-label"></span><b id="en-gap"></b></div>
+          </div>
+          <div id="en-tiers" class="tiers" role="img"></div>
+          <div class="acts">
+            <button type="button" id="en-roast" class="btn green">看锐评</button>
+            <button type="button" id="en-again" class="btn yellow">再来一把</button>
+          </div>
+        </div>
+      </section>
+      <section id="en-sheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="en-sheet-title">
+        <div class="sheet-card">
+          <header>
+            <h2 id="en-sheet-title">毒舌锐评</h2>
+            <button type="button" id="en-sheet-close" class="icon-btn" aria-label="关闭"><svg><use href="#en-i-close"/></svg></button>
+          </header>
+          <p id="en-text1"></p>
+          <p id="en-text2"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
