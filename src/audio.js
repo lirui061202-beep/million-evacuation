@@ -8,16 +8,18 @@ export const TRACK_NAMES = {
 
 export class StudioAudioEngine {
   constructor() {
-    this.stageAudio = new Audio('./assets/audio/bgm_stage.mp3');
+    // 懒加载 BGM：首屏打开时不下载 3MB 音频，点击进入直播间时才开始流式加载
+    this.stageAudio = new Audio();
     this.stageAudio.loop = true;
-    this.stageAudio.preload = 'auto';
+    this.stageAudio.preload = 'none';
     this.stageAudio.volume = 0;
 
-    this.bankerAudio = new Audio('./assets/audio/bgm_banker.mp3');
+    this.bankerAudio = new Audio();
     this.bankerAudio.loop = true;
-    this.bankerAudio.preload = 'auto';
+    this.bankerAudio.preload = 'none';
     this.bankerAudio.volume = 0;
 
+    this._bgmAttached = false;
     this.bankerLoaded = false;
     this.bankerAudio.addEventListener('canplay', () => {
       this.bankerLoaded = true;
@@ -46,6 +48,11 @@ export class StudioAudioEngine {
 
   startBgm() {
     this.ensureReady();
+    if (!this._bgmAttached) {
+      this._bgmAttached = true;
+      this.stageAudio.src = './assets/audio/bgm_stage.mp3';
+      this.bankerAudio.src = './assets/audio/bgm_banker.mp3';
+    }
     if (this.isPlaying) {
       this._applyVolumes();
       return;

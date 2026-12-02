@@ -2631,3 +2631,27 @@ if (btnRefreshLineup) {
 // Init
 buildAct1Stage();
 renderAct1(engine.getSnapshot());
+
+// 首屏渲染完毕后，利用浏览器空闲时间静默预热第一幕核心贴图，点击进入直播间零闪烁
+window.addEventListener('load', () => {
+  const warm = () => {
+    [
+      './assets/ui_case_closed.png',
+      './assets/ui_case_opened.png',
+      './assets/act2_tv/yuanying_host.png',
+      './assets/act2_tv/reina_idle.png',
+      './assets/act2_tv/reina_happy.png',
+      './assets/act2_tv/socialite.png',
+      './assets/act2_tv/hero.png',
+    ].forEach((src) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = src;
+    });
+  };
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(warm, { timeout: 1500 });
+  } else {
+    window.setTimeout(warm, 600);
+  }
+});

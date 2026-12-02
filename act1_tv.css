@@ -398,11 +398,11 @@ body.act-1 #live-danmaku-layer {
   font-weight: 800 !important;
 }
 
-/* 封面：美式电视直播首屏 */
+/* 封面：美式电视直播首屏（使用 65KB 极速 JPG，首屏秒开） */
 #intro-overlay.overlay.intro-overlay {
   z-index: 95 !important;
-  background: linear-gradient(180deg, rgba(6, 18, 47, 0.25) 0%, rgba(11, 31, 77, 0.92) 66%, #06122f 100%),
-    url('./assets/act2_tv/bg_port.jpg') 50% 0 / cover no-repeat !important;
+  background: linear-gradient(180deg, rgba(6, 18, 47, 0.12) 0%, rgba(11, 31, 77, 0.88) 70%, #06122f 100%),
+    url('./assets/cover_fast.jpg') 50% 0 / cover no-repeat !important;
 }
 .intro-ver-pill {
   background: var(--tv-yellow) !important;
