@@ -4,11 +4,14 @@ Thumbs.db
 *.tmp.*
 node_modules/
 
-# Unused legacy / mockup / proposal assets (keep repo fast & lightweight)
+# Unused legacy / mockup / duplicate audio assets (keep repo & web load ultra fast)
 assets/mockups/
 assets/cinema/
+assets/cinematic/
+assets/official/
 assets/video/
 assets/*.previous.png
+assets/audio/lovart_*.mp3
 assets/engine_pack/*
 !assets/engine_pack/ananta_title_cover_keyart.png
 !assets/engine_pack/sprites/
